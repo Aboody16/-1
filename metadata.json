@@ -1,0 +1,6 @@
+{
+  "name": "زوايا للأثاث | ZAWAYA Furniture",
+  "description": "متجر زوايا للأثاث في المملكة العربية السعودية — أثاث مكتبي ومنزلي وتجهيزات الشركات والمدارس والجامعات والمطاعم والكافيهات للأفراد وقطاع الأعمال B2B.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

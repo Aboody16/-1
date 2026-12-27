@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cairo", system-ui, sans-serif;
+  --font-sans: "Cairo", system-ui, sans-serif;
+  --color-canvas: #fbf5ee;
+  --color-surface: #ffffff;
+  --color-stone-soft: #f3eae2;
+  --color-stone-line: #e6d6ce;
+  --color-burgundy: #6a2433;
+  --color-burgundy-dark: #331218;
+  --color-honey: #e3a23f;
+  --color-honey-dark: #c98a29;
+  --color-rose: #d9a79a;
+  --color-ink: #331218;
+  --color-ink-muted: #6c5357;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--color-honey);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Official Zawaya subtle 30° isometric chevron brand pattern */
+.zawaya-pattern {
+  background-color: #6a2433;
+  background-image:
+    linear-gradient(30deg, rgba(51, 18, 24, 0.28) 12%, transparent 12.5%, transparent 87%, rgba(51, 18, 24, 0.28) 87.5%, rgba(51, 18, 24, 0.28)),
+    linear-gradient(150deg, rgba(51, 18, 24, 0.28) 12%, transparent 12.5%, transparent 87%, rgba(51, 18, 24, 0.28) 87.5%, rgba(51, 18, 24, 0.28)),
+    linear-gradient(30deg, rgba(217, 167, 154, 0.08) 12%, transparent 12.5%, transparent 87%, rgba(217, 167, 154, 0.08) 87.5%, rgba(217, 167, 154, 0.08)),
+    linear-gradient(150deg, rgba(217, 167, 154, 0.08) 12%, transparent 12.5%, transparent 87%, rgba(217, 167, 154, 0.08) 87.5%, rgba(217, 167, 154, 0.08));
+  background-size: 48px 84px;
+  background-position: 0 0, 0 0, 24px 42px, 24px 42px;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

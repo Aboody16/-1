@@ -1,0 +1,209 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Main furniture store category and its subcategories",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "nameEn": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 400 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "order": { "type": "number" },
+        "subcategories": { "type": "array" }
+      },
+      "required": ["id", "slug", "name", "description", "order"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Furniture product item for retail and B2B procurement",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "sku": { "type": "string", "maxLength": 40 },
+        "name": { "type": "string", "maxLength": 160 },
+        "nameEn": { "type": "string", "maxLength": 160 },
+        "categoryId": { "type": "string", "maxLength": 64 },
+        "subcategory": { "type": "string", "maxLength": 120 },
+        "price": { "type": "number" },
+        "compareAtPrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "description": { "type": "string", "maxLength": 2000 },
+        "materials": { "type": "string", "maxLength": 400 },
+        "deliveryDays": { "type": "string", "maxLength": 80 },
+        "installationAvailable": { "type": "boolean" },
+        "installationFee": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "bestSeller": { "type": "boolean" },
+        "isNew": { "type": "boolean" },
+        "b2bEligible": { "type": "boolean" },
+        "minWholesaleQty": { "type": "number" },
+        "images": { "type": "array" },
+        "colors": { "type": "array" },
+        "dimensions": { "type": "object" },
+        "specs": { "type": "array" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 }
+      },
+      "required": ["id", "slug", "sku", "name", "categoryId", "price", "stock", "description"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer retail order containing PII, restricted to owner and admin",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "customerType": { "type": "string", "enum": ["individual", "business"] },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 160 },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "taxNumber": { "type": "string", "maxLength": 40 },
+        "region": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 400 },
+        "paymentMethod": { "type": "string", "maxLength": 60 },
+        "needsInstallation": { "type": "boolean" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "installationFee": { "type": "number" },
+        "vatAmount": { "type": "number" },
+        "total": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "preparing", "shipped", "installed", "delivered", "cancelled"]
+        },
+        "items": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 800 }
+      },
+      "required": ["orderNumber", "customerName", "phone", "region", "city", "address", "subtotal", "vatAmount", "total", "status", "items"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Non-PII order status lookup keyed by unique order number",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "phoneLast4": { "type": "string", "maxLength": 4, "pattern": "^[0-9]{4}$" },
+        "city": { "type": "string", "maxLength": 80 },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "preparing", "shipped", "installed", "delivered", "cancelled"]
+        },
+        "total": { "type": "number" },
+        "itemCount": { "type": "number" },
+        "estimatedDelivery": { "type": "string", "maxLength": 80 }
+      },
+      "required": ["orderNumber", "phoneLast4", "city", "status", "total", "itemCount"]
+    },
+    "QuoteRequest": {
+      "title": "QuoteRequest",
+      "description": "B2B project furnishing quote request containing corporate contact PII",
+      "type": "object",
+      "properties": {
+        "quoteNumber": { "type": "string", "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "contactName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 160 },
+        "projectType": { "type": "string", "maxLength": 100 },
+        "city": { "type": "string", "maxLength": 80 },
+        "requestedProducts": { "type": "string", "maxLength": 2000 },
+        "quantities": { "type": "string", "maxLength": 400 },
+        "attachmentName": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["new", "reviewing", "quoted", "approved", "rejected"] },
+        "quotedTotal": { "type": "number" },
+        "adminReply": { "type": "string", "maxLength": 1500 }
+      },
+      "required": ["quoteNumber", "companyName", "contactName", "phone", "email", "projectType", "requestedProducts", "status"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer review for the store or specific product",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "maxLength": 60 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 800 },
+        "approved": { "type": "boolean" }
+      },
+      "required": ["name", "rating", "comment", "approved"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Discount coupon configuration",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 40, "pattern": "^[A-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["percent", "fixed"] },
+        "value": { "type": "number" },
+        "minOrder": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["code", "type", "value", "active"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public storefront configuration (no API secrets)",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "maxLength": 120 },
+        "announcement": { "type": "string", "maxLength": 240 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "maxLength": 100 },
+        "vatRate": { "type": "number" },
+        "freeShippingThreshold": { "type": "number" },
+        "banners": { "type": "array" },
+        "shippingZones": { "type": "array" },
+        "analyticsIds": { "type": "object" },
+        "paymentMethods": { "type": "array" }
+      },
+      "required": ["storeName", "vatRate"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "Category" },
+      "description": "Public furniture categories managed by admin"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Public furniture product catalog managed by admin"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "Order" },
+      "description": "Private customer orders with PII isolation"
+    },
+    "/orderTracking/{orderNumber}": {
+      "schema": { "$ref": "OrderTracking" },
+      "description": "Non-PII order status lookup document (get only, no list)"
+    },
+    "/quotes/{quoteId}": {
+      "schema": { "$ref": "QuoteRequest" },
+      "description": "Private B2B quote requests with PII isolation"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "Review" },
+      "description": "Customer reviews; public reads approved reviews only"
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "Coupon" },
+      "description": "Discount coupons; exact get by code, admin manages list"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "StoreSettings" },
+      "description": "Public storefront banners, shipping zones, VAT, and contact info"
+    }
+  }
+}
