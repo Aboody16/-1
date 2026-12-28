@@ -1,6 +1,6 @@
 import { X } from 'lucide-react';
 import { useState } from 'react';
-import { IMG_OFFICE } from '../lib/seedData';
+import { IMG_WOMEN } from '../lib/seedData';
 import type { Category, Product } from '../lib/types';
 
 interface Props {
@@ -14,27 +14,27 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
   const isNew = !product;
   const [name, setName] = useState(product?.name || '');
   const [nameEn, setNameEn] = useState(product?.nameEn || '');
-  const [sku, setSku] = useState(product?.sku || `ZW-${Math.floor(100 + Math.random() * 899)}`);
-  const [categoryId, setCategoryId] = useState(product?.categoryId || categories[0]?.id || 'office');
+  const [sku, setSku] = useState(product?.sku || `HM-${Math.floor(100 + Math.random() * 899)}`);
+  const [categoryId, setCategoryId] = useState(product?.categoryId || categories[0]?.id || 'women');
   const [subcategory, setSubcategory] = useState(product?.subcategory || '');
-  const [price, setPrice] = useState(String(product?.price ?? 1200));
+  const [price, setPrice] = useState(String(product?.price ?? 250));
   const [compareAtPrice, setCompareAtPrice] = useState(
     product?.compareAtPrice ? String(product.compareAtPrice) : ''
   );
   const [stock, setStock] = useState(String(product?.stock ?? 10));
   const [description, setDescription] = useState(product?.description || '');
   const [materials, setMaterials] = useState(product?.materials || '');
-  const [deliveryDays, setDeliveryDays] = useState(product?.deliveryDays || '3 - 5 أيام عمل');
+  const [deliveryDays, setDeliveryDays] = useState(product?.deliveryDays || '2 - 4 أيام عمل');
   const [installationAvailable, setInstallationAvailable] = useState(
-    product?.installationAvailable ?? true
+    product?.installationAvailable ?? false
   );
-  const [installationFee, setInstallationFee] = useState(String(product?.installationFee ?? 100));
-  const [lengthCm, setLengthCm] = useState(String(product?.dimensions?.lengthCm ?? 120));
-  const [widthCm, setWidthCm] = useState(String(product?.dimensions?.widthCm ?? 60));
-  const [heightCm, setHeightCm] = useState(String(product?.dimensions?.heightCm ?? 75));
-  const [imageUrl, setImageUrl] = useState(product?.images?.[0] || IMG_OFFICE);
-  const [colorName, setColorName] = useState(product?.colors?.[0]?.name || 'جوزي طبيعي');
-  const [colorHex, setColorHex] = useState(product?.colors?.[0]?.hex || '#6E4C30');
+  const [installationFee, setInstallationFee] = useState(String(product?.installationFee ?? 0));
+  const [lengthCm, setLengthCm] = useState(String(product?.dimensions?.lengthCm ?? 30));
+  const [widthCm, setWidthCm] = useState(String(product?.dimensions?.widthCm ?? 25));
+  const [heightCm, setHeightCm] = useState(String(product?.dimensions?.heightCm ?? 5));
+  const [imageUrl, setImageUrl] = useState(product?.images?.[0] || IMG_WOMEN);
+  const [colorName, setColorName] = useState(product?.colors?.[0]?.name || 'أسود كلاسيكي');
+  const [colorHex, setColorHex] = useState(product?.colors?.[0]?.hex || '#2A1F1D');
   const [featured, setFeatured] = useState(product?.featured ?? false);
   const [bestSeller, setBestSeller] = useState(product?.bestSeller ?? false);
   const [isNewFlag, setIsNewFlag] = useState(product?.isNew ?? true);
@@ -69,8 +69,8 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
         compareAtPrice: compareAtPrice ? Math.max(0, Number(compareAtPrice)) : null,
         stock: Math.max(0, Math.floor(Number(stock) || 0)),
         description: description.trim() || name.trim(),
-        materials: materials.trim() || 'خشب طبيعي ومعادن مطلية',
-        deliveryDays: deliveryDays.trim() || '3 - 5 أيام عمل',
+        materials: materials.trim() || 'خامات عالية الجودة',
+        deliveryDays: deliveryDays.trim() || '2 - 4 أيام عمل',
         installationAvailable,
         installationFee: Math.max(0, Number(installationFee) || 0),
         featured,
@@ -78,7 +78,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
         isNew: isNewFlag,
         b2bEligible,
         minWholesaleQty: product?.minWholesaleQty || 5,
-        images: [imageUrl.trim() || IMG_OFFICE, ...(product?.images?.slice(1) || [])],
+        images: [imageUrl.trim() || IMG_WOMEN, ...(product?.images?.slice(1) || [])],
         colors:
           product?.colors && product.colors.length > 0
             ? [{ name: colorName.trim(), hex: colorHex }, ...product.colors.slice(1)]
@@ -89,7 +89,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
           heightCm: Math.max(1, Number(heightCm) || 75),
           weightKg: product?.dimensions?.weightKg,
         },
-        specs: product?.specs || [{ label: 'الضمان', value: '3 سنوات ضد عيوب التصنيع' }],
+        specs: product?.specs || [{ label: 'الجودة', value: 'منتج أصلي مفحوص قبل الشحن' }],
       });
       onClose();
     } finally {
@@ -102,18 +102,18 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
       role="dialog"
       aria-modal="true"
       aria-label={isNew ? 'إضافة منتج جديد' : 'تعديل منتج'}
-      className="fixed inset-0 z-50 bg-[#331218]/60 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[#2A1F1D]/60 flex items-center justify-center p-4"
     >
-      <div className="bg-[#FFFFFF] border border-[#E6D6CE] w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-xl">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E6D6CE] sticky top-0 bg-[#FFFFFF]">
-          <h2 className="text-lg font-bold text-[#331218]">
+      <div className="bg-[#FFFFFF] border border-[#E4D8CF] w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-xl">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E4D8CF] sticky top-0 bg-[#FFFFFF]">
+          <h2 className="text-lg font-bold text-[#2A1F1D]">
             {isNew ? 'إضافة منتج جديد' : `تعديل: ${product.name}`}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="إغلاق النافذة"
-            className="p-1.5 text-[#6C5357] hover:text-[#331218] cursor-pointer"
+            className="p-1.5 text-[#5E4F4A] hover:text-[#2A1F1D] cursor-pointer"
           >
             <X className="size-5" aria-hidden />
           </button>
@@ -127,7 +127,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE]"
+                className="w-full h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF]"
               />
             </div>
             <div>
@@ -136,7 +136,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
                 dir="ltr"
                 value={nameEn}
                 onChange={(e) => setNameEn(e.target.value)}
-                className="w-full h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE] text-right"
+                className="w-full h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF] text-right"
               />
             </div>
             <div>
@@ -146,7 +146,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
                 dir="ltr"
                 value={sku}
                 onChange={(e) => setSku(e.target.value)}
-                className="w-full h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE] text-right uppercase"
+                className="w-full h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF] text-right uppercase"
               />
             </div>
             <div>
@@ -157,7 +157,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
                   setCategoryId(e.target.value);
                   setSubcategory('');
                 }}
-                className="w-full h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE]"
+                className="w-full h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF]"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -171,7 +171,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
               <select
                 value={subcategory}
                 onChange={(e) => setSubcategory(e.target.value)}
-                className="w-full h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE]"
+                className="w-full h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF]"
               >
                 <option value="">— اختر —</option>
                 {(selectedCat?.subcategories || []).map((s) => (
@@ -189,7 +189,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
                 required
                 value={stock}
                 onChange={(e) => setStock(e.target.value)}
-                className="w-full h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE] tabular-nums"
+                className="w-full h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF] tabular-nums"
               />
             </div>
             <div>
@@ -201,7 +201,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
                 required
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
-                className="w-full h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE] tabular-nums"
+                className="w-full h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF] tabular-nums"
               />
             </div>
             <div>
@@ -212,7 +212,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
                 step="0.01"
                 value={compareAtPrice}
                 onChange={(e) => setCompareAtPrice(e.target.value)}
-                className="w-full h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE] tabular-nums"
+                className="w-full h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF] tabular-nums"
               />
             </div>
           </div>
@@ -224,7 +224,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full p-3 bg-[#FBF5EE] border border-[#E6D6CE]"
+              className="w-full p-3 bg-[#FAF6F2] border border-[#E4D8CF]"
             />
           </div>
 
@@ -234,7 +234,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
               <input
                 value={materials}
                 onChange={(e) => setMaterials(e.target.value)}
-                className="w-full h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE]"
+                className="w-full h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF]"
               />
             </div>
             <div>
@@ -242,7 +242,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
               <input
                 value={deliveryDays}
                 onChange={(e) => setDeliveryDays(e.target.value)}
-                className="w-full h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE]"
+                className="w-full h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF]"
               />
             </div>
           </div>
@@ -254,7 +254,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
                 type="number"
                 value={lengthCm}
                 onChange={(e) => setLengthCm(e.target.value)}
-                className="w-full h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE] tabular-nums"
+                className="w-full h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF] tabular-nums"
               />
             </div>
             <div>
@@ -263,7 +263,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
                 type="number"
                 value={widthCm}
                 onChange={(e) => setWidthCm(e.target.value)}
-                className="w-full h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE] tabular-nums"
+                className="w-full h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF] tabular-nums"
               />
             </div>
             <div>
@@ -272,7 +272,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
                 type="number"
                 value={heightCm}
                 onChange={(e) => setHeightCm(e.target.value)}
-                className="w-full h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE] tabular-nums"
+                className="w-full h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF] tabular-nums"
               />
             </div>
           </div>
@@ -284,17 +284,17 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
                 dir="ltr"
                 value={imageUrl}
                 onChange={(e) => setImageUrl(e.target.value)}
-                className="w-full h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE] text-right text-xs"
+                className="w-full h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF] text-right text-xs"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold mb-1">رسوم التركيب (ر.س)</label>
+              <label className="block text-xs font-semibold mb-1">رسوم تغليف خاص (ر.س)</label>
               <input
                 type="number"
                 min={0}
                 value={installationFee}
                 onChange={(e) => setInstallationFee(e.target.value)}
-                className="w-full h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE] tabular-nums"
+                className="w-full h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF] tabular-nums"
               />
             </div>
           </div>
@@ -305,7 +305,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
               <input
                 value={colorName}
                 onChange={(e) => setColorName(e.target.value)}
-                className="w-full h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE]"
+                className="w-full h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF]"
               />
             </div>
             <div>
@@ -314,7 +314,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
                 type="color"
                 value={colorHex}
                 onChange={(e) => setColorHex(e.target.value)}
-                className="w-full h-10 p-1 bg-[#FBF5EE] border border-[#E6D6CE]"
+                className="w-full h-10 p-1 bg-[#FAF6F2] border border-[#E4D8CF]"
               />
             </div>
           </div>
@@ -325,16 +325,16 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
                 type="checkbox"
                 checked={installationAvailable}
                 onChange={(e) => setInstallationAvailable(e.target.checked)}
-                className="accent-[#6A2433]"
+                className="accent-[#6E2C3E]"
               />
-              <span>تركيب متاح</span>
+              <span>تغليف خاص متاح</span>
             </label>
             <label className="inline-flex items-center gap-2 cursor-pointer">
               <input
                 type="checkbox"
                 checked={featured}
                 onChange={(e) => setFeatured(e.target.checked)}
-                className="accent-[#6A2433]"
+                className="accent-[#6E2C3E]"
               />
               <span>منتج مميز</span>
             </label>
@@ -343,7 +343,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
                 type="checkbox"
                 checked={bestSeller}
                 onChange={(e) => setBestSeller(e.target.checked)}
-                className="accent-[#6A2433]"
+                className="accent-[#6E2C3E]"
               />
               <span>الأكثر مبيعاً</span>
             </label>
@@ -352,7 +352,7 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
                 type="checkbox"
                 checked={isNewFlag}
                 onChange={(e) => setIsNewFlag(e.target.checked)}
-                className="accent-[#6A2433]"
+                className="accent-[#6E2C3E]"
               />
               <span>وصل حديثاً</span>
             </label>
@@ -361,24 +361,24 @@ export function AdminProductModal({ product, categories, onClose, onSave }: Prop
                 type="checkbox"
                 checked={b2bEligible}
                 onChange={(e) => setB2bEligible(e.target.checked)}
-                className="accent-[#6A2433]"
+                className="accent-[#6E2C3E]"
               />
-              <span>مؤهل للجملة/B2B</span>
+              <span>متاح للجملة</span>
             </label>
           </div>
 
-          <div className="flex justify-end gap-3 pt-4 border-t border-[#E6D6CE]">
+          <div className="flex justify-end gap-3 pt-4 border-t border-[#E4D8CF]">
             <button
               type="button"
               onClick={onClose}
-              className="h-10 px-5 border border-[#E6D6CE] text-[#331218] hover:bg-[#F3EAE2] cursor-pointer"
+              className="h-10 px-5 border border-[#E4D8CF] text-[#2A1F1D] hover:bg-[#F3E5D8] cursor-pointer"
             >
               إلغاء
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="h-10 px-6 bg-[#6A2433] text-white font-semibold hover:bg-[#331218] cursor-pointer disabled:opacity-50"
+              className="h-10 px-6 bg-[#6E2C3E] text-white font-semibold hover:bg-[#2A1F1D] cursor-pointer disabled:opacity-50"
             >
               {saving ? 'جاري الحفظ...' : 'حفظ المنتج'}
             </button>

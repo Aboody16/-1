@@ -49,13 +49,13 @@ export function CartPage() {
   if (cart.length === 0) {
     return (
       <main className="mx-auto max-w-4xl px-4 py-24 text-center space-y-5">
-        <ShoppingBag className="size-14 mx-auto text-[#D9A79A]" strokeWidth={1.25} aria-hidden />
-        <h1 className="text-2xl font-bold text-[#331218]">سلة المشتريات فارغة</h1>
-        <p className="text-sm text-[#6C5357]">أضف قطع الأثاث المناسبة لمساحتك لبدء إتمام الطلب.</p>
+        <ShoppingBag className="size-14 mx-auto text-[#C89D5C]" strokeWidth={1.25} aria-hidden />
+        <h1 className="text-2xl font-bold text-[#2A1F1D]">سلة المشتريات فارغة</h1>
+        <p className="text-sm text-[#5E4F4A]">أضف قطعك المفضلة من الأزياء والإكسسوارات والتجميل لبدء إتمام الطلب.</p>
         <button
           type="button"
           onClick={() => navigate('/products')}
-          className="h-11 px-8 bg-[#331218] text-white text-sm font-medium hover:bg-[#6A2433] transition-colors cursor-pointer"
+          className="h-11 px-8 bg-[#2A1F1D] text-white text-sm font-medium hover:bg-[#6E2C3E] transition-colors cursor-pointer"
         >
           تصفّح المنتجات
         </button>
@@ -65,16 +65,16 @@ export function CartPage() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 sm:px-6 pt-10 pb-16">
-      <h1 className="text-2xl sm:text-3xl font-bold text-[#331218] mb-8">سلة المشتريات</h1>
+      <h1 className="text-2xl sm:text-3xl font-bold text-[#2A1F1D] mb-8">سلة المشتريات</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-8 bg-[#FFFFFF] border border-[#E6D6CE] divide-y divide-[#F3EAE2]">
+        <div className="lg:col-span-8 bg-[#FFFFFF] border border-[#E4D8CF] divide-y divide-[#F3E5D8]">
           {cart.map((item) => (
             <div
               key={`${item.productId}-${item.color}`}
               className="p-5 flex flex-col sm:flex-row gap-4 sm:items-center"
             >
-              <div className="size-24 shrink-0 bg-[#F3EAE2] overflow-hidden">
+              <div className="size-24 shrink-0 bg-[#F3E5D8] overflow-hidden">
                 <ImageWithFallback
                   src={item.image}
                   alt={item.name}
@@ -89,25 +89,25 @@ export function CartPage() {
                     e.preventDefault();
                     navigate(`/product/${item.slug}`);
                   }}
-                  className="text-base font-semibold text-[#331218] hover:text-[#6A2433] block truncate"
+                  className="text-base font-semibold text-[#2A1F1D] hover:text-[#6E2C3E] block truncate"
                 >
                   {item.name}
                 </a>
-                <p className="text-xs text-[#6C5357]">
+                <p className="text-xs text-[#5E4F4A]">
                   اللون: {item.color} · <span className="tabular-nums">{item.sku}</span>
                 </p>
-                <p className="text-sm font-medium text-[#6C5357] tabular-nums">
+                <p className="text-sm font-medium text-[#5E4F4A] tabular-nums">
                   {formatSAR(item.price)} / قطعة
                 </p>
               </div>
 
               <div className="flex items-center justify-between sm:justify-end gap-5">
-                <div className="flex items-center border border-[#E6D6CE]">
+                <div className="flex items-center border border-[#E4D8CF]">
                   <button
                     type="button"
                     aria-label={`تقليل كمية ${item.name}`}
                     onClick={() => updateCartQty(item.productId, item.color, item.qty - 1)}
-                    className="h-9 w-9 flex items-center justify-center hover:bg-[#F3EAE2] cursor-pointer"
+                    className="h-9 w-9 flex items-center justify-center hover:bg-[#F3E5D8] cursor-pointer"
                   >
                     <Minus className="size-3.5" aria-hidden />
                   </button>
@@ -118,13 +118,13 @@ export function CartPage() {
                     type="button"
                     aria-label={`زيادة كمية ${item.name}`}
                     onClick={() => updateCartQty(item.productId, item.color, item.qty + 1)}
-                    className="h-9 w-10 flex items-center justify-center hover:bg-[#F3EAE2] cursor-pointer"
+                    className="h-9 w-10 flex items-center justify-center hover:bg-[#F3E5D8] cursor-pointer"
                   >
                     <Plus className="size-3.5" aria-hidden />
                   </button>
                 </div>
 
-                <span className="w-24 text-left font-bold text-[#331218] tabular-nums">
+                <span className="w-24 text-left font-bold text-[#2A1F1D] tabular-nums">
                   {formatSAR(item.price * item.qty)}
                 </span>
 
@@ -132,7 +132,7 @@ export function CartPage() {
                   type="button"
                   aria-label={`حذف ${item.name}`}
                   onClick={() => removeFromCart(item.productId, item.color)}
-                  className="p-2 text-[#8A7074] hover:text-red-700 cursor-pointer"
+                  className="p-2 text-[#8C7B75] hover:text-red-700 cursor-pointer"
                 >
                   <Trash2 className="size-4" aria-hidden />
                 </button>
@@ -141,20 +141,20 @@ export function CartPage() {
           ))}
         </div>
 
-        <aside className="lg:col-span-4 bg-[#FFFFFF] border border-[#E6D6CE] p-6 space-y-5">
-          <h2 className="text-lg font-bold text-[#331218] pb-3 border-b border-[#F3EAE2]">
+        <aside className="lg:col-span-4 bg-[#FFFFFF] border border-[#E4D8CF] p-6 space-y-5">
+          <h2 className="text-lg font-bold text-[#2A1F1D] pb-3 border-b border-[#F3E5D8]">
             ملخص الطلب
           </h2>
 
           <div className="space-y-2">
-            <label htmlFor="cart-zone" className="block text-xs font-semibold text-[#331218]">
+            <label htmlFor="cart-zone" className="block text-xs font-semibold text-[#2A1F1D]">
               منطقة التوصيل (لتقدير الشحن)
             </label>
             <select
               id="cart-zone"
               value={zoneId}
               onChange={(e) => setZoneId(e.target.value)}
-              className="w-full h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE] text-sm"
+              className="w-full h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF] text-sm"
             >
               {settings.shippingZones.map((z) => (
                 <option key={z.id} value={z.id}>
@@ -162,22 +162,24 @@ export function CartPage() {
                 </option>
               ))}
             </select>
-            {zone && <p className="text-[11px] text-[#6C5357]">مدة التوصيل: {zone.deliveryWindow}</p>}
+            {zone && <p className="text-[11px] text-[#5E4F4A]">مدة التوصيل: {zone.deliveryWindow}</p>}
           </div>
 
-          <label className="flex items-start gap-2.5 text-xs text-[#331218] cursor-pointer">
-            <input
-              type="checkbox"
-              checked={needsInstallation}
-              onChange={(e) => setNeedsInstallation(e.target.checked)}
-              className="accent-[#6A2433] mt-0.5 size-4"
-            />
-            <span>إضافة خدمة التركيب الاحترافي للمنتجات القابلة للتركيب</span>
-          </label>
+          {cart.some((i) => i.installationAvailable) && (
+            <label className="flex items-start gap-2.5 text-xs text-[#2A1F1D] cursor-pointer">
+              <input
+                type="checkbox"
+                checked={needsInstallation}
+                onChange={(e) => setNeedsInstallation(e.target.checked)}
+                className="accent-[#6E2C3E] mt-0.5 size-4"
+              />
+              <span>إضافة خدمة التغليف الخاص وتنسيق الطلب</span>
+            </label>
+          )}
 
-          <form onSubmit={handleApplyCoupon} className="space-y-2 pt-2 border-t border-[#F3EAE2]">
-            <label htmlFor="cart-coupon" className="flex items-center gap-1.5 text-xs font-semibold text-[#331218]">
-              <Tag className="size-3.5 text-[#6A2433]" aria-hidden />
+          <form onSubmit={handleApplyCoupon} className="space-y-2 pt-2 border-t border-[#F3E5D8]">
+            <label htmlFor="cart-coupon" className="flex items-center gap-1.5 text-xs font-semibold text-[#2A1F1D]">
+              <Tag className="size-3.5 text-[#6E2C3E]" aria-hidden />
               <span>كوبون الخصم</span>
             </label>
             <div className="flex gap-2">
@@ -185,48 +187,50 @@ export function CartPage() {
                 id="cart-coupon"
                 value={couponInput}
                 onChange={(e) => setCouponInput(e.target.value)}
-                placeholder="مثال: ZAWAYA10"
-                className="flex-1 h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE] text-xs uppercase"
+                placeholder="مثال: HIGHMAX10"
+                className="flex-1 h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF] text-xs uppercase"
               />
               <button
                 type="submit"
-                className="h-10 px-4 bg-[#331218] text-white text-xs font-medium hover:bg-[#6A2433] cursor-pointer"
+                className="h-10 px-4 bg-[#2A1F1D] text-white text-xs font-medium hover:bg-[#6E2C3E] cursor-pointer"
               >
                 تطبيق
               </button>
             </div>
-            {couponMsg && <p className="text-xs text-[#331218]">{couponMsg}</p>}
+            {couponMsg && <p className="text-xs text-[#2A1F1D]">{couponMsg}</p>}
           </form>
 
-          <dl className="space-y-2.5 pt-3 border-t border-[#E6D6CE] text-sm">
-            <div className="flex justify-between text-[#6C5357]">
-              <dt>المجموع قبل الضريبة</dt>
-              <dd className="tabular-nums text-[#331218]">{formatSAR(totals.subtotal)}</dd>
+          <dl className="space-y-2.5 pt-3 border-t border-[#E4D8CF] text-sm">
+            <div className="flex justify-between text-[#5E4F4A]">
+              <dt>المجموع الفرعي</dt>
+              <dd className="tabular-nums text-[#2A1F1D]">{formatSAR(totals.subtotal)}</dd>
             </div>
             {totals.discountAmount > 0 && (
-              <div className="flex justify-between text-[#331218]">
+              <div className="flex justify-between text-[#2A1F1D]">
                 <dt>الخصم ({coupon?.code})</dt>
                 <dd className="tabular-nums">- {formatSAR(totals.discountAmount)}</dd>
               </div>
             )}
-            <div className="flex justify-between text-[#6C5357]">
+            <div className="flex justify-between text-[#5E4F4A]">
               <dt>الشحن</dt>
-              <dd className="tabular-nums text-[#331218]">
+              <dd className="tabular-nums text-[#2A1F1D]">
                 {totals.freeShippingApplied ? 'مجاني' : formatSAR(totals.shippingFee)}
               </dd>
             </div>
-            {needsInstallation && (
-              <div className="flex justify-between text-[#6C5357]">
-                <dt>رسوم التركيب</dt>
-                <dd className="tabular-nums text-[#331218]">{formatSAR(totals.installationFee)}</dd>
+            {needsInstallation && totals.installationFee > 0 && (
+              <div className="flex justify-between text-[#5E4F4A]">
+                <dt>خدمة إضافية</dt>
+                <dd className="tabular-nums text-[#2A1F1D]">{formatSAR(totals.installationFee)}</dd>
               </div>
             )}
-            <div className="flex justify-between text-[#6C5357]">
-              <dt>ضريبة القيمة المضافة ({Math.round(settings.vatRate * 100)}%)</dt>
-              <dd className="tabular-nums text-[#331218]">{formatSAR(totals.vatAmount)}</dd>
-            </div>
-            <div className="flex justify-between text-base font-bold text-[#331218] pt-3 border-t border-[#E6D6CE]">
-              <dt>الإجمالي شامل الضريبة</dt>
+            {settings.vatRate > 0 && (
+              <div className="flex justify-between text-[#5E4F4A]">
+                <dt>ضريبة القيمة المضافة ({Math.round(settings.vatRate * 100)}%)</dt>
+                <dd className="tabular-nums text-[#2A1F1D]">{formatSAR(totals.vatAmount)}</dd>
+              </div>
+            )}
+            <div className="flex justify-between text-base font-bold text-[#2A1F1D] pt-3 border-t border-[#E4D8CF]">
+              <dt>الإجمالي</dt>
               <dd className="tabular-nums">{formatSAR(totals.total)}</dd>
             </div>
           </dl>
@@ -234,7 +238,7 @@ export function CartPage() {
           <button
             type="button"
             onClick={() => navigate('/checkout')}
-            className="w-full h-12 bg-[#6A2433] text-white text-sm font-semibold hover:bg-[#331218] transition-colors cursor-pointer"
+            className="w-full h-12 bg-[#6E2C3E] text-white text-sm font-semibold hover:bg-[#2A1F1D] transition-colors cursor-pointer"
           >
             المتابعة لإتمام الطلب
           </button>

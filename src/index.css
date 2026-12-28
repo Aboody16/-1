@@ -1,27 +1,39 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cairo", system-ui, sans-serif;
-  --font-sans: "Cairo", system-ui, sans-serif;
-  --color-canvas: #fbf5ee;
-  --color-surface: #ffffff;
-  --color-stone-soft: #f3eae2;
-  --color-stone-line: #e6d6ce;
-  --color-burgundy: #6a2433;
-  --color-burgundy-dark: #331218;
-  --color-honey: #e3a23f;
-  --color-honey-dark: #c98a29;
-  --color-rose: #d9a79a;
-  --color-ink: #331218;
-  --color-ink-muted: #6c5357;
+  /* Official High Max Typography */
+  --font-sans: "Tajawal", "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-display: "Alexandria", "Cairo", system-ui, -apple-system, sans-serif;
+  --font-latin: "Cormorant Garamond", Georgia, serif;
+  --font-num: "Cairo", "Montserrat", system-ui, sans-serif;
+
+  /* Official High Max Brand Book Palette */
+  --color-hm-espresso: #2A1F1D;
+  --color-hm-blush: #E8B4BC;
+  --color-hm-ivory: #FAF6F2;
+  --color-hm-gold: #C89D5C;
+  --color-hm-berry: #6E2C3E;
+  --color-hm-berry-dark: #4E1E2B;
+  --color-hm-berry-light: #83384C;
+  --color-hm-taupe: #8C7B75;
+  --color-hm-champagne: #F3E5D8;
+  --color-hm-hairline: #E4D8CF;
+  --color-hm-ink-muted: #5E4F4A;
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
+    direction: rtl;
     font-family: var(--font-sans);
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+    background-color: #FAF6F2;
+    color: #2A1F1D;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FAF6F2;
+    color: #2A1F1D;
   }
 
   h1,
@@ -29,35 +41,29 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    text-wrap: balance;
   }
 
-  button,
-  a,
-  select,
-  input,
-  textarea {
-    &:focus-visible {
-      outline: 2px solid var(--color-honey);
-      outline-offset: 2px;
-    }
+  :focus-visible {
+    outline: 2px solid #6E2C3E;
+    outline-offset: 2px;
   }
 }
 
 .tabular-nums {
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
 }
 
-/* Official Zawaya subtle 30° isometric chevron brand pattern */
-.zawaya-pattern {
-  background-color: #6a2433;
+.font-latin {
+  font-family: var(--font-latin);
+}
+
+.highmax-band {
+  background-color: #2A1F1D;
   background-image:
-    linear-gradient(30deg, rgba(51, 18, 24, 0.28) 12%, transparent 12.5%, transparent 87%, rgba(51, 18, 24, 0.28) 87.5%, rgba(51, 18, 24, 0.28)),
-    linear-gradient(150deg, rgba(51, 18, 24, 0.28) 12%, transparent 12.5%, transparent 87%, rgba(51, 18, 24, 0.28) 87.5%, rgba(51, 18, 24, 0.28)),
-    linear-gradient(30deg, rgba(217, 167, 154, 0.08) 12%, transparent 12.5%, transparent 87%, rgba(217, 167, 154, 0.08) 87.5%, rgba(217, 167, 154, 0.08)),
-    linear-gradient(150deg, rgba(217, 167, 154, 0.08) 12%, transparent 12.5%, transparent 87%, rgba(217, 167, 154, 0.08) 87.5%, rgba(217, 167, 154, 0.08));
-  background-size: 48px 84px;
-  background-position: 0 0, 0 0, 24px 42px, 24px 42px;
+    radial-gradient(circle at 18% 22%, rgba(110, 44, 62, 0.48), transparent 46%),
+    radial-gradient(circle at 86% 18%, rgba(232, 180, 188, 0.14), transparent 40%),
+    radial-gradient(circle at 82% 82%, rgba(200, 157, 92, 0.22), transparent 44%);
 }
 
 @media print {
@@ -66,18 +72,5 @@
   }
   body {
     background: #ffffff !important;
-    color: #000000 !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
   }
 }

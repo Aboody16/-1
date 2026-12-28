@@ -33,8 +33,8 @@ export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
 
   useEffect(() => {
     document.title = currentCat
-      ? `${currentCat.name} | زوايا للأثاث`
-      : 'المتجر الكامل | زوايا للأثاث';
+      ? `${currentCat.name} | هاي ماكس`
+      : 'المتجر الكامل | هاي ماكس';
   }, [currentCat]);
 
   const filtered = useMemo(
@@ -62,33 +62,33 @@ export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
 
   return (
     <main className="mx-auto max-w-7xl px-4 sm:px-6 pt-10 pb-12">
-      <div className="border-b border-[#E6D6CE] pb-6 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="border-b border-[#E4D8CF] pb-6 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <p className="text-xs text-[#6C5357] mb-2">
+          <p className="text-xs text-[#5E4F4A] mb-2">
             <a
               href="#/"
               onClick={(e) => {
                 e.preventDefault();
                 navigate('/');
               }}
-              className="hover:text-[#331218]"
+              className="hover:text-[#2A1F1D]"
             >
               الرئيسية
             </a>{' '}
             / <span>{currentCat ? currentCat.name : 'جميع المنتجات'}</span>
           </p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#331218]">
-            {currentCat ? currentCat.name : onlyOffers ? 'العروض والخصومات' : 'كتالوج الأثاث والتجهيزات'}
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#2A1F1D]">
+            {currentCat ? currentCat.name : onlyOffers ? 'العروض والتخفيضات' : 'جميع منتجات هاي ماكس'}
           </h1>
-          <p className="text-sm text-[#6C5357] mt-1.5 max-w-2xl">
+          <p className="text-sm text-[#5E4F4A] mt-1.5 max-w-2xl">
             {currentCat
               ? currentCat.description
-              : 'تصفّح الأثاث المكتبي وأثاث الكافيهات والمطاعم والبارات والمدارس والجامعات والأثاث الخارجي والمنزلي.'}
+              : 'تصفّح تشكيلات الملابس النسائية والرجالية والأحذية والإكسسوارات وأدوات التجميل.'}
           </p>
         </div>
 
-        <p className="text-sm text-[#6C5357] tabular-nums shrink-0">
-          عرض <strong className="text-[#331218]">{filtered.length}</strong> منتج
+        <p className="text-sm text-[#5E4F4A] tabular-nums shrink-0">
+          عرض <strong className="text-[#2A1F1D]">{filtered.length}</strong> منتج
         </p>
       </div>
 
@@ -103,8 +103,8 @@ export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
           }}
           className={`px-4 py-2 text-xs sm:text-sm font-semibold border transition-colors whitespace-nowrap cursor-pointer ${
             selectedCategory === 'all'
-              ? 'bg-[#6A2433] text-[#FBF5EE] border-[#6A2433]'
-              : 'bg-[#FFFFFF] text-[#6C5357] border-[#E6D6CE] hover:border-[#6A2433] hover:text-[#331218]'
+              ? 'bg-[#6E2C3E] text-[#FAF6F2] border-[#6E2C3E]'
+              : 'bg-[#FFFFFF] text-[#5E4F4A] border-[#E4D8CF] hover:border-[#6E2C3E] hover:text-[#2A1F1D]'
           }`}
         >
           الكل
@@ -120,8 +120,8 @@ export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
             }}
             className={`px-4 py-2 text-xs sm:text-sm font-semibold border transition-colors whitespace-nowrap cursor-pointer ${
               currentCat?.id === cat.id
-                ? 'bg-[#6A2433] text-[#FBF5EE] border-[#6A2433]'
-                : 'bg-[#FFFFFF] text-[#6C5357] border-[#E6D6CE] hover:border-[#6A2433] hover:text-[#331218]'
+                ? 'bg-[#6E2C3E] text-[#FAF6F2] border-[#6E2C3E]'
+                : 'bg-[#FFFFFF] text-[#5E4F4A] border-[#E4D8CF] hover:border-[#6E2C3E] hover:text-[#2A1F1D]'
             }`}
           >
             {cat.name}
@@ -133,9 +133,9 @@ export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
       {currentCat && currentCat.subcategories.length > 0 && (
         <div
           aria-label={`الأقسام الفرعية لقسم ${currentCat.name}`}
-          className="bg-[#F3EAE2] border border-[#E6D6CE] p-3 mb-6 flex flex-wrap items-center gap-2"
+          className="bg-[#F3E5D8] border border-[#E4D8CF] p-3 mb-6 flex flex-wrap items-center gap-2"
         >
-          <span className="text-xs font-bold text-[#331218] px-1">الأقسام الفرعية:</span>
+          <span className="text-xs font-bold text-[#2A1F1D] px-1">الأقسام الفرعية:</span>
           <button
             type="button"
             onClick={() => {
@@ -144,8 +144,8 @@ export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
             }}
             className={`px-3 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
               selectedSubcategory === 'all'
-                ? 'bg-[#331218] text-[#FBF5EE] border-[#331218]'
-                : 'bg-[#FFFFFF] text-[#6C5357] border-[#E6D6CE] hover:border-[#6A2433] hover:text-[#331218]'
+                ? 'bg-[#2A1F1D] text-[#FAF6F2] border-[#2A1F1D]'
+                : 'bg-[#FFFFFF] text-[#5E4F4A] border-[#E4D8CF] hover:border-[#6E2C3E] hover:text-[#2A1F1D]'
             }`}
           >
             الكل
@@ -160,8 +160,8 @@ export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
               }}
               className={`px-3 py-1.5 text-xs font-semibold border transition-colors cursor-pointer ${
                 selectedSubcategory === sub
-                  ? 'bg-[#331218] text-[#FBF5EE] border-[#331218]'
-                  : 'bg-[#FFFFFF] text-[#6C5357] border-[#E6D6CE] hover:border-[#6A2433] hover:text-[#331218]'
+                  ? 'bg-[#2A1F1D] text-[#FAF6F2] border-[#2A1F1D]'
+                  : 'bg-[#FFFFFF] text-[#5E4F4A] border-[#E4D8CF] hover:border-[#6E2C3E] hover:text-[#2A1F1D]'
               }`}
             >
               {sub}
@@ -171,10 +171,10 @@ export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
       )}
 
       {/* Filter & Search Bar */}
-      <div className="bg-[#FFFFFF] border border-[#E6D6CE] p-4 mb-8 flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
+      <div className="bg-[#FFFFFF] border border-[#E4D8CF] p-4 mb-8 flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
         <div className="flex flex-col sm:flex-row gap-3 flex-1">
           <div className="relative flex-1 max-w-md">
-            <Search className="size-4 text-[#6C5357] absolute top-1/2 -translate-y-1/2 start-3" aria-hidden />
+            <Search className="size-4 text-[#5E4F4A] absolute top-1/2 -translate-y-1/2 start-3" aria-hidden />
             <label htmlFor="catalog-search" className="sr-only">
               ابحث بالاسم أو رقم الموديل أو الخامة
             </label>
@@ -184,39 +184,39 @@ export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="ابحث بالاسم أو الموديل أو الخامة..."
-              className="w-full h-10 ps-9 pe-3 bg-[#FBF5EE] border border-[#E6D6CE] text-sm text-[#331218]"
+              className="w-full h-10 ps-9 pe-3 bg-[#FAF6F2] border border-[#E4D8CF] text-sm text-[#2A1F1D]"
             />
           </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <label className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#331218] cursor-pointer select-none">
+          <label className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#2A1F1D] cursor-pointer select-none">
             <input
               type="checkbox"
               checked={onlyOffers}
               onChange={(e) => setOnlyOffers(e.target.checked)}
-              className="accent-[#6A2433] size-4"
+              className="accent-[#6E2C3E] size-4"
             />
             <span>العروض فقط</span>
           </label>
 
-          <label className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#331218] cursor-pointer select-none">
+          <label className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#2A1F1D] cursor-pointer select-none">
             <input
               type="checkbox"
               checked={onlyB2B}
               onChange={(e) => setOnlyB2B(e.target.checked)}
-              className="accent-[#6A2433] size-4"
+              className="accent-[#6E2C3E] size-4"
             />
-            <span>مناسب للمشاريع</span>
+            <span>متاح للجملة</span>
           </label>
 
           <div className="flex items-center gap-2">
-            <SlidersHorizontal className="size-4 text-[#6C5357]" aria-hidden />
+            <SlidersHorizontal className="size-4 text-[#5E4F4A]" aria-hidden />
             <select
               aria-label="ترتيب المنتجات"
               value={sort}
               onChange={(e) => setSort(e.target.value as typeof sort)}
-              className="h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE] text-sm text-[#331218]"
+              className="h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF] text-sm text-[#2A1F1D]"
             >
               <option value="featured">المميزة</option>
               <option value="newest">الأحدث</option>
@@ -229,13 +229,13 @@ export function CatalogPage({ categorySlug }: { categorySlug?: string }) {
 
       {/* Product Grid or Empty */}
       {filtered.length === 0 ? (
-        <div className="bg-[#FFFFFF] border border-[#E6D6CE] p-12 text-center space-y-4">
-          <p className="text-lg font-semibold text-[#331218]">لم يتم العثور على منتجات مطابقة</p>
-          <p className="text-sm text-[#6C5357]">جرّب تغيير كلمات البحث أو إزالة بعض المرشحات.</p>
+        <div className="bg-[#FFFFFF] border border-[#E4D8CF] p-12 text-center space-y-4">
+          <p className="text-lg font-semibold text-[#2A1F1D]">لم يتم العثور على منتجات مطابقة</p>
+          <p className="text-sm text-[#5E4F4A]">جرّب تغيير كلمات البحث أو إزالة بعض المرشحات.</p>
           <button
             type="button"
             onClick={resetFilters}
-            className="h-10 px-6 bg-[#331218] text-white text-sm font-medium inline-flex items-center gap-2 hover:bg-[#6A2433] transition-colors cursor-pointer"
+            className="h-10 px-6 bg-[#2A1F1D] text-white text-sm font-medium inline-flex items-center gap-2 hover:bg-[#6E2C3E] transition-colors cursor-pointer"
           >
             <X className="size-4" aria-hidden />
             <span>إعادة ضبط البحث</span>

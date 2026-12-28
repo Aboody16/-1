@@ -5,9 +5,9 @@ import {
   Minus,
   Plus,
   Share2,
+  ShieldCheck,
   ShoppingBag,
   Truck,
-  Wrench,
   X,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -29,19 +29,19 @@ export function ProductDetailPage({ slug }: { slug: string }) {
     setQty(1);
     if (product) {
       setSelectedColor(product.colors[0]?.name || 'الافتراضي');
-      document.title = product.seoTitle || `${product.name} | زوايا للأثاث`;
+      document.title = product.seoTitle || `${product.name} | هاي ماكس`;
     }
   }, [slug, product]);
 
   if (!product) {
     return (
       <main className="mx-auto max-w-4xl px-4 py-24 text-center space-y-4">
-        <h1 className="text-2xl font-bold text-[#331218]">المنتج غير موجود</h1>
-        <p className="text-sm text-[#6C5357]">ربما تم حذف هذا المنتج أو تحديث رابطه.</p>
+        <h1 className="text-2xl font-bold text-[#2A1F1D]">المنتج غير موجود</h1>
+        <p className="text-sm text-[#5E4F4A]">ربما تم حذف هذا المنتج أو تحديث رابطه.</p>
         <button
           type="button"
           onClick={() => navigate('/products')}
-          className="h-11 px-6 bg-[#331218] text-white text-sm font-medium hover:bg-[#6A2433] transition-colors cursor-pointer"
+          className="h-11 px-6 bg-[#2A1F1D] text-white text-sm font-medium hover:bg-[#6E2C3E] transition-colors cursor-pointer"
         >
           العودة إلى المتجر
         </button>
@@ -86,19 +86,19 @@ export function ProductDetailPage({ slug }: { slug: string }) {
 
   const whatsappUrl = buildWhatsAppLink(
     settings.whatsapp,
-    `مرحباً زوايا للأثاث، أرغب بالاستفسار عن المنتج:\n- الاسم: ${product.name}\n- رقم الموديل: ${product.sku}\n- اللون: ${selectedColor}\n- الكمية: ${qty}`
+    `مرحباً متجر هاي ماكس، أرغب بالاستفسار عن المنتج:\n- الاسم: ${product.name}\n- رقم الموديل: ${product.sku}\n- اللون: ${selectedColor}\n- الكمية: ${qty}`
   );
 
   return (
     <main className="mx-auto max-w-7xl px-4 sm:px-6 pt-8 pb-16">
-      <nav aria-label="مسار التنقل" className="text-xs text-[#6C5357] mb-8 flex flex-wrap items-center gap-1.5">
+      <nav aria-label="مسار التنقل" className="text-xs text-[#5E4F4A] mb-8 flex flex-wrap items-center gap-1.5">
         <a
           href="#/"
           onClick={(e) => {
             e.preventDefault();
             navigate('/');
           }}
-          className="hover:text-[#331218]"
+          className="hover:text-[#2A1F1D]"
         >
           الرئيسية
         </a>
@@ -111,20 +111,20 @@ export function ProductDetailPage({ slug }: { slug: string }) {
                 e.preventDefault();
                 navigate(`/category/${category.slug}`);
               }}
-              className="hover:text-[#331218]"
+              className="hover:text-[#2A1F1D]"
             >
               {category.name}
             </a>
             <span>/</span>
           </>
         )}
-        <span className="text-[#331218]">{product.name}</span>
+        <span className="text-[#2A1F1D]">{product.name}</span>
       </nav>
 
       {/* Main Split Gallery + Contiguous Purchase Module */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         <div className="lg:col-span-7 space-y-4">
-          <div className="relative aspect-[4/3] bg-[#F3EAE2] border border-[#E6D6CE] overflow-hidden group">
+          <div className="relative aspect-[4/3] bg-[#F3E5D8] border border-[#E4D8CF] overflow-hidden group">
             <ImageWithFallback
               src={images[selectedImage] || images[0]}
               alt={product.name}
@@ -136,7 +136,7 @@ export function ProductDetailPage({ slug }: { slug: string }) {
               type="button"
               onClick={() => setZoomOpen(true)}
               aria-label="تكبير صورة المنتج"
-              className="absolute bottom-4 start-4 h-10 px-3.5 bg-[#FFFFFF]/95 border border-[#E6D6CE] text-[#331218] text-xs font-medium flex items-center gap-1.5 hover:bg-[#331218] hover:text-white transition-colors cursor-pointer"
+              className="absolute bottom-4 start-4 h-10 px-3.5 bg-[#FFFFFF]/95 border border-[#E4D8CF] text-[#2A1F1D] text-xs font-medium flex items-center gap-1.5 hover:bg-[#2A1F1D] hover:text-white transition-colors cursor-pointer"
             >
               <Maximize2 className="size-3.5" aria-hidden />
               <span>تكبير</span>
@@ -151,10 +151,10 @@ export function ProductDetailPage({ slug }: { slug: string }) {
                   type="button"
                   onClick={() => setSelectedImage(idx)}
                   aria-label={`عرض الصورة ${idx + 1}`}
-                  className={`aspect-[4/3] bg-[#F3EAE2] overflow-hidden border transition-colors cursor-pointer ${
+                  className={`aspect-[4/3] bg-[#F3E5D8] overflow-hidden border transition-colors cursor-pointer ${
                     selectedImage === idx
-                      ? 'border-[#6A2433] ring-1 ring-[#6A2433]'
-                      : 'border-[#E6D6CE] hover:border-[#331218]'
+                      ? 'border-[#6E2C3E] ring-1 ring-[#6E2C3E]'
+                      : 'border-[#E4D8CF] hover:border-[#2A1F1D]'
                   }`}
                 >
                   <ImageWithFallback
@@ -168,9 +168,9 @@ export function ProductDetailPage({ slug }: { slug: string }) {
           )}
         </div>
 
-        <div className="lg:col-span-5 bg-[#FFFFFF] border border-[#E6D6CE] p-6 sm:p-8 space-y-6 lg:sticky lg:top-24">
-          <div className="space-y-2 border-b border-[#F3EAE2] pb-5">
-            <div className="flex items-center justify-between gap-3 text-xs text-[#6C5357]">
+        <div className="lg:col-span-5 bg-[#FFFFFF] border border-[#E4D8CF] p-6 sm:p-8 space-y-6 lg:sticky lg:top-24">
+          <div className="space-y-2 border-b border-[#F3E5D8] pb-5">
+            <div className="flex items-center justify-between gap-3 text-xs text-[#5E4F4A]">
               <span>
                 {product.subcategory || category?.name} · <span className="tabular-nums">{product.sku}</span>
               </span>
@@ -178,43 +178,46 @@ export function ProductDetailPage({ slug }: { slug: string }) {
                 type="button"
                 onClick={handleShare}
                 aria-label="مشاركة رابط المنتج"
-                className="inline-flex items-center gap-1 hover:text-[#331218] cursor-pointer"
+                className="inline-flex items-center gap-1 hover:text-[#2A1F1D] cursor-pointer"
               >
                 <Share2 className="size-3.5" aria-hidden />
                 <span>مشاركة</span>
               </button>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#331218] leading-snug">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#2A1F1D] leading-snug">
               {product.name}
             </h1>
             <div className="flex items-baseline gap-3 pt-2">
-              <span className="text-2xl font-bold text-[#331218] tabular-nums">
+              <span className="text-2xl font-bold text-[#2A1F1D] tabular-nums">
                 {formatSAR(product.price)}
               </span>
               {discount > 0 && product.compareAtPrice && (
                 <>
-                  <span className="text-base text-[#8A7074] line-through tabular-nums">
+                  <span className="text-base text-[#8C7B75] line-through tabular-nums">
                     {formatSAR(product.compareAtPrice)}
                   </span>
-                  <span className="text-xs font-semibold text-[#6A2433] tabular-nums">
+                  <span className="text-xs font-semibold text-[#6E2C3E] tabular-nums">
                     وفّر {discount}%
                   </span>
                 </>
               )}
             </div>
-            <p className="text-xs text-[#6C5357]">
-              السعر غير شامل ضريبة القيمة المضافة ({Math.round(settings.vatRate * 100)}%) · الكمية المتوفرة:{' '}
-              <strong className="text-[#331218] tabular-nums">{product.stock}</strong>
+            <p className="text-xs text-[#5E4F4A]">
+              {settings.vatRate > 0
+                ? `السعر قبل ضريبة القيمة المضافة (${Math.round(settings.vatRate * 100)}%) · `
+                : ''}
+              الكمية المتوفرة:{' '}
+              <strong className="text-[#2A1F1D] tabular-nums">{product.stock}</strong>
             </p>
           </div>
 
-          <p className="text-sm text-[#6C5357] leading-7">{product.description}</p>
+          <p className="text-sm text-[#5E4F4A] leading-7">{product.description}</p>
 
           {/* Colors */}
           {product.colors.length > 0 && (
             <div className="space-y-2.5">
-              <span className="text-xs font-semibold text-[#331218] block">
-                اللون المختار: <span className="font-normal text-[#6C5357]">{selectedColor}</span>
+              <span className="text-xs font-semibold text-[#2A1F1D] block">
+                اللون المختار: <span className="font-normal text-[#5E4F4A]">{selectedColor}</span>
               </span>
               <div className="flex flex-wrap items-center gap-2.5">
                 {product.colors.map((c) => {
@@ -226,8 +229,8 @@ export function ProductDetailPage({ slug }: { slug: string }) {
                       onClick={() => setSelectedColor(c.name)}
                       className={`h-9 px-3 border flex items-center gap-2 text-xs transition-colors cursor-pointer ${
                         active
-                          ? 'border-[#331218] bg-[#FBF5EE] text-[#331218] font-medium'
-                          : 'border-[#E6D6CE] text-[#6C5357] hover:border-[#331218]'
+                          ? 'border-[#2A1F1D] bg-[#FAF6F2] text-[#2A1F1D] font-medium'
+                          : 'border-[#E4D8CF] text-[#5E4F4A] hover:border-[#2A1F1D]'
                       }`}
                     >
                       <span
@@ -236,7 +239,7 @@ export function ProductDetailPage({ slug }: { slug: string }) {
                         aria-hidden
                       />
                       <span>{c.name}</span>
-                      {active && <Check className="size-3 text-[#6A2433]" aria-hidden />}
+                      {active && <Check className="size-3 text-[#6E2C3E]" aria-hidden />}
                     </button>
                   );
                 })}
@@ -247,12 +250,12 @@ export function ProductDetailPage({ slug }: { slug: string }) {
           {/* Qty & CTAs */}
           <div className="space-y-3 pt-2">
             <div className="flex items-center gap-3">
-              <div className="flex items-center border border-[#E6D6CE] h-12">
+              <div className="flex items-center border border-[#E4D8CF] h-12">
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
                   aria-label="تقليل الكمية"
-                  className="w-11 h-full flex items-center justify-center hover:bg-[#F3EAE2] cursor-pointer"
+                  className="w-11 h-full flex items-center justify-center hover:bg-[#F3E5D8] cursor-pointer"
                 >
                   <Minus className="size-4" aria-hidden />
                 </button>
@@ -261,7 +264,7 @@ export function ProductDetailPage({ slug }: { slug: string }) {
                   type="button"
                   onClick={() => setQty((q) => Math.min(product.stock || 99, q + 1))}
                   aria-label="زيادة الكمية"
-                  className="w-11 h-full flex items-center justify-center hover:bg-[#F3EAE2] cursor-pointer"
+                  className="w-11 h-full flex items-center justify-center hover:bg-[#F3E5D8] cursor-pointer"
                 >
                   <Plus className="size-4" aria-hidden />
                 </button>
@@ -271,7 +274,7 @@ export function ProductDetailPage({ slug }: { slug: string }) {
                 type="button"
                 disabled={product.stock <= 0}
                 onClick={() => handleAdd(false)}
-                className="flex-1 h-12 bg-[#6A2433] text-white text-sm font-semibold flex items-center justify-center gap-2 hover:bg-[#331218] transition-colors cursor-pointer disabled:opacity-40"
+                className="flex-1 h-12 bg-[#6E2C3E] text-white text-sm font-semibold flex items-center justify-center gap-2 hover:bg-[#2A1F1D] transition-colors cursor-pointer disabled:opacity-40"
               >
                 <ShoppingBag className="size-4" aria-hidden />
                 <span>{product.stock > 0 ? 'أضف إلى السلة' : 'غير متوفر حالياً'}</span>
@@ -283,7 +286,7 @@ export function ProductDetailPage({ slug }: { slug: string }) {
                 type="button"
                 disabled={product.stock <= 0}
                 onClick={() => handleAdd(true)}
-                className="h-11 bg-[#331218] text-white text-sm font-medium hover:bg-[#4A1822] transition-colors cursor-pointer disabled:opacity-40"
+                className="h-11 bg-[#2A1F1D] text-white text-sm font-medium hover:bg-[#3B2C29] transition-colors cursor-pointer disabled:opacity-40"
               >
                 الشراء الآن
               </button>
@@ -291,7 +294,7 @@ export function ProductDetailPage({ slug }: { slug: string }) {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-11 border border-[#331218] text-[#331218] text-sm font-medium flex items-center justify-center gap-1.5 hover:bg-[#F3EAE2] transition-colors"
+                className="h-11 border border-[#2A1F1D] text-[#2A1F1D] text-sm font-medium flex items-center justify-center gap-1.5 hover:bg-[#F3E5D8] transition-colors"
               >
                 <MessageCircle className="size-4" aria-hidden />
                 <span>واتساب</span>
@@ -300,18 +303,14 @@ export function ProductDetailPage({ slug }: { slug: string }) {
           </div>
 
           {/* Delivery & Installation */}
-          <div className="pt-5 border-t border-[#F3EAE2] space-y-2.5 text-xs text-[#6C5357]">
+          <div className="pt-5 border-t border-[#F3E5D8] space-y-2.5 text-xs text-[#5E4F4A]">
             <div className="flex items-start gap-2.5">
-              <Truck className="size-4 text-[#6A2433] mt-0.5 shrink-0" aria-hidden />
+              <Truck className="size-4 text-[#6E2C3E] mt-0.5 shrink-0" aria-hidden />
               <span>مدة التوصيل المتوقعة: {product.deliveryDays}</span>
             </div>
             <div className="flex items-start gap-2.5">
-              <Wrench className="size-4 text-[#6A2433] mt-0.5 shrink-0" aria-hidden />
-              <span>
-                {product.installationAvailable
-                  ? `خدمة التركيب الاحترافي متاحة (${formatSAR(product.installationFee)} للوحدة قبل الضريبة حسب المنطقة)`
-                  : 'يُسلّم المنتج جاهزاً للاستخدام أو بتركيب مبسط'}
-              </span>
+              <ShieldCheck className="size-4 text-[#6E2C3E] mt-0.5 shrink-0" aria-hidden />
+              <span>منتج مختار بعناية مع ضمان الجودة وفحص القطعة قبل الشحن</span>
             </div>
             {product.b2bEligible && (
               <div className="pt-2">
@@ -321,9 +320,9 @@ export function ProductDetailPage({ slug }: { slug: string }) {
                     e.preventDefault();
                     navigate('/b2b');
                   }}
-                  className="text-xs font-semibold text-[#6A2433] underline underline-offset-4"
+                  className="text-xs font-semibold text-[#6E2C3E] underline underline-offset-4"
                 >
-                  متاح للتوريد بالجملة والمشاريع (الحد الأدنى للجملة: {product.minWholesaleQty || 5} قطع) — اطلب عرض سعر
+                  متاح لطلبات الجملة والكميات (الحد الأدنى للجملة: {product.minWholesaleQty || 5} قطع) — اطلب عرض سعر
                 </a>
               </div>
             )}
@@ -333,53 +332,53 @@ export function ProductDetailPage({ slug }: { slug: string }) {
 
       {/* Specs & Dimensions Table */}
       <section className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div className="bg-[#FFFFFF] border border-[#E6D6CE] p-6 sm:p-8">
-          <h2 className="text-lg font-bold text-[#331218] mb-5">الأبعاد والخامات</h2>
-          <dl className="divide-y divide-[#F3EAE2] text-sm">
+        <div className="bg-[#FFFFFF] border border-[#E4D8CF] p-6 sm:p-8">
+          <h2 className="text-lg font-bold text-[#2A1F1D] mb-5">المقاسات والخامات</h2>
+          <dl className="divide-y divide-[#F3E5D8] text-sm">
             <div className="py-3 flex justify-between gap-4">
-              <dt className="text-[#6C5357]">الطول</dt>
-              <dd className="font-medium text-[#331218] tabular-nums">
+              <dt className="text-[#5E4F4A]">الطول</dt>
+              <dd className="font-medium text-[#2A1F1D] tabular-nums">
                 {product.dimensions.lengthCm} سم
               </dd>
             </div>
             <div className="py-3 flex justify-between gap-4">
-              <dt className="text-[#6C5357]">العرض / العمق</dt>
-              <dd className="font-medium text-[#331218] tabular-nums">
+              <dt className="text-[#5E4F4A]">العرض / العمق</dt>
+              <dd className="font-medium text-[#2A1F1D] tabular-nums">
                 {product.dimensions.widthCm} سم
               </dd>
             </div>
             <div className="py-3 flex justify-between gap-4">
-              <dt className="text-[#6C5357]">الارتفاع</dt>
-              <dd className="font-medium text-[#331218] tabular-nums">
+              <dt className="text-[#5E4F4A]">الارتفاع</dt>
+              <dd className="font-medium text-[#2A1F1D] tabular-nums">
                 {product.dimensions.heightCm} سم
               </dd>
             </div>
             {product.dimensions.weightKg && (
               <div className="py-3 flex justify-between gap-4">
-                <dt className="text-[#6C5357]">الوزن التقريبي</dt>
-                <dd className="font-medium text-[#331218] tabular-nums">
+                <dt className="text-[#5E4F4A]">الوزن التقريبي</dt>
+                <dd className="font-medium text-[#2A1F1D] tabular-nums">
                   {product.dimensions.weightKg} كجم
                 </dd>
               </div>
             )}
             <div className="py-3 flex justify-between gap-4">
-              <dt className="text-[#6C5357] shrink-0">الخامات</dt>
-              <dd className="font-medium text-[#331218] text-left">{product.materials}</dd>
+              <dt className="text-[#5E4F4A] shrink-0">الخامات</dt>
+              <dd className="font-medium text-[#2A1F1D] text-left">{product.materials}</dd>
             </div>
           </dl>
         </div>
 
-        <div className="bg-[#FFFFFF] border border-[#E6D6CE] p-6 sm:p-8">
-          <h2 className="text-lg font-bold text-[#331218] mb-5">المواصفات الفنية</h2>
-          <dl className="divide-y divide-[#F3EAE2] text-sm">
+        <div className="bg-[#FFFFFF] border border-[#E4D8CF] p-6 sm:p-8">
+          <h2 className="text-lg font-bold text-[#2A1F1D] mb-5">التفاصيل والمواصفات</h2>
+          <dl className="divide-y divide-[#F3E5D8] text-sm">
             <div className="py-3 flex justify-between gap-4">
-              <dt className="text-[#6C5357]">رقم الموديل</dt>
-              <dd className="font-medium text-[#331218] tabular-nums">{product.sku}</dd>
+              <dt className="text-[#5E4F4A]">رقم الموديل</dt>
+              <dd className="font-medium text-[#2A1F1D] tabular-nums">{product.sku}</dd>
             </div>
             {product.specs.map((spec) => (
               <div key={spec.label} className="py-3 flex justify-between gap-4">
-                <dt className="text-[#6C5357] shrink-0">{spec.label}</dt>
-                <dd className="font-medium text-[#331218] text-left">{spec.value}</dd>
+                <dt className="text-[#5E4F4A] shrink-0">{spec.label}</dt>
+                <dd className="font-medium text-[#2A1F1D] text-left">{spec.value}</dd>
               </div>
             ))}
           </dl>
@@ -389,7 +388,7 @@ export function ProductDetailPage({ slug }: { slug: string }) {
       {/* Related Products */}
       {related.length > 0 && (
         <section className="mt-20">
-          <h2 className="text-2xl font-bold text-[#331218] mb-6">منتجات مشابهة</h2>
+          <h2 className="text-2xl font-bold text-[#2A1F1D] mb-6">منتجات مشابهة</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {related.map((p) => (
               <ProductCard key={p.id} product={p} />
@@ -404,7 +403,7 @@ export function ProductDetailPage({ slug }: { slug: string }) {
           role="dialog"
           aria-modal="true"
           aria-label="عرض مكبر للصورة"
-          className="fixed inset-0 z-50 bg-[#331218]/92 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#2A1F1D]/92 flex items-center justify-center p-4"
           onClick={() => setZoomOpen(false)}
         >
           <button

@@ -5,6 +5,7 @@
 
 import { CartDrawer } from './components/CartDrawer';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { StoreProvider, useStore } from './lib/StoreContext';
@@ -52,17 +53,18 @@ function AppRouter() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBF5EE] text-[#331218]">
+    <div className="min-h-screen flex flex-col bg-[#FAF6F2] text-[#2A1F1D]">
       {!isAdminRoute && <Header />}
       <div className="flex-1">{page}</div>
       {!isAdminRoute && <Footer />}
       {!isAdminRoute && <CartDrawer />}
+      {!isAdminRoute && <FloatingWhatsApp />}
 
       {toast && (
         <div
           role="status"
           aria-live="polite"
-          className="no-print fixed bottom-5 start-1/2 -translate-x-1/2 z-50 bg-[#331218] text-[#FBF5EE] border-b-2 border-[#E3A23F] text-sm font-medium px-6 py-3 shadow-lg whitespace-nowrap"
+          className="no-print fixed bottom-5 start-1/2 -translate-x-1/2 z-50 bg-[#2A1F1D] text-[#FAF6F2] border-b-2 border-[#C89D5C] text-sm font-medium px-6 py-3 shadow-lg whitespace-nowrap"
         >
           {toast}
         </div>

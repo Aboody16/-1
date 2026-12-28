@@ -209,7 +209,7 @@ export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
   confirmed: 'تم التأكيد',
   preparing: 'جاري التجهيز',
   shipped: 'قيد الشحن',
-  installed: 'جاري التركيب',
+  installed: 'جاهز للتسليم',
   delivered: 'تم التسليم',
   cancelled: 'ملغي',
 };

@@ -52,7 +52,7 @@ interface StoreContextValue {
   showToast: (msg: string) => void;
 }
 
-const CART_STORAGE_KEY = 'zawaya_cart_v1';
+const CART_STORAGE_KEY = 'highmax_cart_v1';
 
 const StoreContext = createContext<StoreContextValue | null>(null);
 

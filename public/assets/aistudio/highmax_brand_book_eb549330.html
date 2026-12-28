@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل هوية هاي ماكس — لوحة تفاعلية</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .swatch-btn:active { transform: scale(0.97); }
+    .hm-card-shadow { box-shadow: 0 8px 28px rgba(42, 31, 29, 0.08); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-4 sm:p-6">
+  <div class="max-w-5xl mx-auto space-y-6">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <div class="w-16 h-16 rounded-full shrink-0 flex items-center justify-center border-2 border-[#C89D5C]/60" style="background:#E8B4BC;">
+          <svg viewBox="0 0 120 120" class="w-14 h-14">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="#2A1F1D" stroke-width="1.5"/>
+            <path d="M 46 42 A 14 14 0 0 1 74 42" fill="none" stroke="#2A1F1D" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M 60 28 Q 61 33 65 34 Q 61 35 60 40 Q 59 35 55 34 Q 59 33 60 28 Z" fill="#C89D5C"/>
+            <g fill="none" stroke="#2A1F1D" stroke-width="4" stroke-linecap="square">
+              <line x1="34" y1="48" x2="34" y2="86"/>
+              <line x1="46" y1="48" x2="46" y2="86"/>
+              <line x1="74" y1="48" x2="74" y2="86"/>
+              <line x1="86" y1="48" x2="86" y2="86"/>
+              <line x1="46" y1="67" x2="74" y2="67" stroke-width="3"/>
+              <polyline points="34,48 60,76 86,48" stroke="#FAF6F2" stroke-width="3.6"/>
+            </g>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-xl sm:text-2xl font-bold truncate">الهوية البصرية — متجر هاي ماكس</h1>
+          <p class="text-sm text-[var(--muted-foreground)] mt-0.5">HIGH MAX • ملابس • أحذية • إكسسوارات • أدوات تجميل</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs">
+        <span class="px-3 py-1.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">الإصدار 1.0</span>
+        <span class="px-3 py-1.5 rounded-full border border-[var(--border)] font-mono" dir="ltr">+967 774 170 877</span>
+      </div>
+    </header>
+
+    <!-- Interactive Tabs -->
+    <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1 border-b border-[var(--border)]">
+      <button onclick="switchTab('logo')" data-tab="logo" class="tab-btn px-4 py-2 text-sm font-medium rounded-t-lg border-b-2 border-[var(--primary)] text-[var(--foreground)]">الشعار والمعاينة</button>
+      <button onclick="switchTab('colors')" data-tab="colors" class="tab-btn px-4 py-2 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-[var(--muted-foreground)]">لوحة الألوان</button>
+      <button onclick="switchTab('whatsapp')" data-tab="whatsapp" class="tab-btn px-4 py-2 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-[var(--muted-foreground)]">واتساب والأقسام</button>
+      <button onclick="switchTab('typography')" data-tab="typography" class="tab-btn px-4 py-2 text-sm font-medium rounded-t-lg border-b-2 border-transparent text-[var(--muted-foreground)]">الخطوط والنبرة</button>
+    </nav>
+
+    <!-- TAB 1: LOGO PREVIEWER -->
+    <section id="tab-logo" class="tab-panel space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold">معاينة الشعار التفاعلية</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">جرّب الشعار على الخلفيات الرسمية للهوية أو وضع الأيقونة الدائرية</p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button onclick="setLogoTheme('dark')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] font-medium hover:opacity-90" style="background:#2A1F1D;color:#FAF6F2;">إسبريسو</button>
+            <button onclick="setLogoTheme('light')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] font-medium hover:opacity-90" style="background:#FAF6F2;color:#2A1F1D;">عاجي</button>
+            <button onclick="setLogoTheme('blush')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] font-medium hover:opacity-90" style="background:#E8B4BC;color:#2A1F1D;">وردي بلاشر</button>
+            <button onclick="setLogoTheme('berry')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] font-medium hover:opacity-90" style="background:#6E2C3E;color:#FAF6F2;">توتي</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Primary Lockup Stage -->
+          <div id="logoStage" class="md:col-span-2 rounded-2xl p-8 flex flex-col items-center justify-center min-h-[290px] transition-colors duration-200 border border-[var(--border)]" style="background:#2A1F1D;color:#FAF6F2;">
+            <svg viewBox="0 0 360 210" class="w-64 sm:w-80">
+              <path id="lg-arch" d="M 148 48 A 32 32 0 0 1 212 48" fill="none" stroke="#C89D5C" stroke-width="7" stroke-linecap="round"/>
+              <path id="lg-spark" d="M 180 24 Q 182 32 190 34 Q 182 36 180 44 Q 178 36 170 34 Q 178 32 180 24 Z" fill="#E8B4BC"/>
+              <g id="lg-hm" fill="none" stroke="#C89D5C" stroke-width="9" stroke-linecap="square">
+                <line x1="122" y1="64" x2="122" y2="146"/>
+                <line x1="148" y1="64" x2="148" y2="146"/>
+                <line x1="212" y1="64" x2="212" y2="146"/>
+                <line x1="238" y1="64" x2="238" y2="146"/>
+                <line id="lg-bar" x1="148" y1="106" x2="212" y2="106" stroke-width="7"/>
+                <polyline id="lg-v" points="122,64 180,128 238,64" stroke="#FAF6F2" stroke-width="8.5"/>
+              </g>
+              <g id="lg-serif" stroke="#C89D5C" stroke-width="4" stroke-linecap="round">
+                <line x1="114" y1="146" x2="130" y2="146"/>
+                <line x1="140" y1="146" x2="156" y2="146"/>
+                <line x1="204" y1="146" x2="220" y2="146"/>
+                <line x1="230" y1="146" x2="246" y2="146"/>
+              </g>
+              <text id="lg-ar" x="180" y="190" text-anchor="middle" fill="#FAF6F2" font-size="34" font-weight="700">هاي ماكس</text>
+            </svg>
+            <div id="lg-en" class="mt-1 tracking-[0.38em] text-sm font-semibold" style="color:#C89D5C;" dir="ltr">HIGH MAX</div>
+            <div id="lg-sub" class="mt-2 text-xs" style="color:#E8B4BC;">ملابس • أحذية • إكسسوارات • أدوات تجميل</div>
+          </div>
+
+          <!-- Circle Avatar Test -->
+          <div class="rounded-2xl border border-[var(--border)] bg-[var(--background)] p-5 flex flex-col items-center justify-center gap-4 text-center">
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">اختبار المقاس الدائري (واتساب / إنستغرام)</span>
+            <div class="flex items-end gap-4">
+              <div class="flex flex-col items-center gap-1.5">
+                <div class="w-24 h-24 rounded-full flex items-center justify-center shadow-sm" style="background:#E8B4BC;">
+                  <svg viewBox="0 0 120 120" class="w-20 h-20">
+                    <circle cx="60" cy="60" r="52" fill="none" stroke="#2A1F1D" stroke-width="1.5"/>
+                    <path d="M 46 44 A 14 14 0 0 1 74 44" fill="none" stroke="#2A1F1D" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M 60 30 Q 61 35 65 36 Q 61 37 60 42 Q 59 37 55 36 Q 59 35 60 30 Z" fill="#C89D5C"/>
+                    <g fill="none" stroke="#2A1F1D" stroke-width="4" stroke-linecap="square">
+                      <line x1="34" y1="50" x2="34" y2="86"/>
+                      <line x1="46" y1="50" x2="46" y2="86"/>
+                      <line x1="74" y1="50" x2="74" y2="86"/>
+                      <line x1="86" y1="50" x2="86" y2="86"/>
+                      <line x1="46" y1="68" x2="74" y2="68" stroke-width="3"/>
+                      <polyline points="34,50 60,76 86,50" stroke="#FAF6F2" stroke-width="3.6"/>
+                    </g>
+                  </svg>
+                </div>
+                <span class="text-xs text-[var(--muted-foreground)] font-mono">96px</span>
+              </div>
+              <div class="flex flex-col items-center gap-1.5">
+                <div class="w-12 h-12 rounded-full flex items-center justify-center shadow-sm" style="background:#2A1F1D;">
+                  <svg viewBox="0 0 120 120" class="w-10 h-10">
+                    <path d="M 46 40 A 14 14 0 0 1 74 40" fill="none" stroke="#C89D5C" stroke-width="4.5" stroke-linecap="round"/>
+                    <g fill="none" stroke="#C89D5C" stroke-width="5.5" stroke-linecap="square">
+                      <line x1="32" y1="48" x2="32" y2="88"/>
+                      <line x1="46" y1="48" x2="46" y2="88"/>
+                      <line x1="74" y1="48" x2="74" y2="88"/>
+                      <line x1="88" y1="48" x2="88" y2="88"/>
+                      <polyline points="32,48 60,78 88,48" stroke="#FAF6F2" stroke-width="5"/>
+                    </g>
+                  </svg>
+                </div>
+                <span class="text-xs text-[var(--muted-foreground)] font-mono">48px</span>
+              </div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">يظل الشعار مقروءًا ومتماثلًا تمامًا حتى في حجم أيقونة المحادثات الصغيرة.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mini Proportion Bar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+        <h3 class="text-sm font-bold">نسب استخدام الألوان في التصاميم</h3>
+        <div class="flex h-7 w-full rounded-xl overflow-hidden border border-[var(--border)]">
+          <div style="width:35%;background:#FAF6F2;" title="عاجي 35%"></div>
+          <div style="width:25%;background:#2A1F1D;" title="إسبريسو 25%"></div>
+          <div style="width:25%;background:#E8B4BC;" title="وردي بلاشر 25%"></div>
+          <div style="width:10%;background:#C89D5C;" title="ذهبي شامبين 10%"></div>
+          <div style="width:5%;background:#6E2C3E;" title="توتي عميق 5%"></div>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
+          <span>35% عاجي دافئ</span>
+          <span>25% إسبريسو داكن</span>
+          <span>25% وردي بلاشر</span>
+          <span>10% ذهبي شامبين</span>
+          <span>5% توتي عميق (عروض/أزرار)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: COLORS -->
+    <section id="tab-colors" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-bold">لوحة الألوان الرسمية (اضغط لنسخ الكود)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">مشتقة ومطوّرة من ألوان متجر هاي ماكس الحالية مع ضبط التباين للطباعة والهاتف</p>
+        </div>
+        <div id="colorGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: WHATSAPP & CATEGORIES -->
+    <section id="tab-whatsapp" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- WhatsApp Profile Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold">بطاقة واتساب أعمال الجاهزة</h2>
+            <button onclick="copyText('bioCopy', this)" class="text-xs px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">نسخ الوصف</button>
+          </div>
+          <div class="rounded-xl p-4 border border-[var(--border)] space-y-3" style="background:#FAF6F2;color:#2A1F1D;">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-full flex items-center justify-center shrink-0" style="background:#E8B4BC;">
+                <span class="font-bold text-sm" style="color:#2A1F1D;">HM</span>
+              </div>
+              <div>
+                <div class="font-bold text-sm">متجر هاي ماكس | HIGH MAX</div>
+                <div class="text-xs opacity-75" dir="ltr">+967 774 170 877</div>
+              </div>
+            </div>
+            <pre id="bioCopy" class="whitespace-pre-wrap text-xs leading-relaxed font-sans m-0 border-t pt-3" style="border-color:rgba(42,31,29,0.12);">هاي ماكس | كل أناقتك في مكان واحد ✨
+ملابس • أحذية • إكسسوارات • أدوات تجميل
+للطلب والاستفسار والحوالات: +967 774 170 877
+متوفرون على مدار اليوم 🤍</pre>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-2">
+            <h3 class="text-sm font-bold">رسالة الترحيب التلقائية</h3>
+            <button onclick="copyText('welcomeCopy', this)" class="text-xs px-3 py-1.5 rounded-lg border border-[var(--border)] font-medium">نسخ الرسالة</button>
+          </div>
+          <pre id="welcomeCopy" class="whitespace-pre-wrap text-xs leading-relaxed font-sans bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 m-0 text-[var(--foreground)]">أهلاً وسهلاً بك في متجر هاي ماكس (HIGH MAX) ✨
+يسعدنا خدمتك في قسم:
+1) الملابس
+2) الأحذية
+3) الإكسسوارات والحقائب
+4) أدوات التجميل
+5) الحوالات والتواصل
+أرسل رقم القسم أو صورة القطعة وسنرد عليك فورًا 🤍</pre>
+        </div>
+
+        <!-- 4 Pillars -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+          <h2 class="text-base font-bold">بطاقات الأقسام الأربعة</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="rounded-xl p-4 border border-[var(--border)] space-y-1.5" style="background:#FAF6F2;color:#2A1F1D;">
+              <div class="w-8 h-1.5 rounded-full" style="background:#2A1F1D;"></div>
+              <div class="font-bold text-sm">الملابس</div>
+              <p class="text-xs opacity-80 m-0">إطلالاتك اليومية بذوق راقٍ وسعر يناسبك.</p>
+            </div>
+            <div class="rounded-xl p-4 border border-[var(--border)] space-y-1.5" style="background:#2A1F1D;color:#FAF6F2;">
+              <div class="w-8 h-1.5 rounded-full" style="background:#C89D5C;"></div>
+              <div class="font-bold text-sm">الأحذية</div>
+              <p class="text-xs opacity-80 m-0">خطوة واثقة وأنيقة في كل مناسبة.</p>
+            </div>
+            <div class="rounded-xl p-4 border border-[var(--border)] space-y-1.5" style="background:#F3E5D8;color:#2A1F1D;">
+              <div class="w-8 h-1.5 rounded-full" style="background:#C89D5C;"></div>
+              <div class="font-bold text-sm">الإكسسوارات</div>
+              <p class="text-xs opacity-80 m-0">التفاصيل الصغيرة هي التي تكمل أناقتك.</p>
+            </div>
+            <div class="rounded-xl p-4 border border-[var(--border)] space-y-1.5" style="background:#E8B4BC;color:#2A1F1D;">
+              <div class="w-8 h-1.5 rounded-full" style="background:#6E2C3E;"></div>
+              <div class="font-bold text-sm">أدوات التجميل</div>
+              <p class="text-xs opacity-85 m-0">جمالك يستاهل الأصلي والأفضل.</p>
+            </div>
+          </div>
+
+          <div class="mt-3 p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] leading-relaxed">
+            <strong class="text-[var(--foreground)]">ملفات الشعار القابلة للتعديل (SVG):</strong><br/>
+            متوفرة داخل المجلد <code class="font-mono text-[var(--code-foreground)]">/home/antigravity/highmax-brand/</code> بصيغة SVG جاهزة للفتح المباشر في Illustrator وFigma وCanva.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TYPOGRAPHY -->
+    <section id="tab-typography" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+        <h2 class="text-base font-bold">نظام الخطوط (Google Fonts المجانية)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">العناوين والشعار</span>
+            <div class="text-xl font-bold pt-1">Alexandria Bold</div>
+            <div class="text-sm text-[var(--muted-foreground)]" dir="ltr">Cormorant Garamond</div>
+            <p class="text-xs text-[var(--muted-foreground)] m-0">مثالي لاسم المتجر «هاي ماكس»، عناوين العروض، واللافتة الخارجية.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">النصوص والأوصاف</span>
+            <div class="text-xl font-bold pt-1">Tajawal Regular</div>
+            <div class="text-sm text-[var(--muted-foreground)]" dir="ltr">Montserrat Regular</div>
+            <p class="text-xs text-[var(--muted-foreground)] m-0">واضح ومريح للقراءة على شاشات الهواتف داخل الكتالوج والمنشورات.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <span class="text-xs px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">الأسعار والأرقام</span>
+            <div class="text-xl font-bold pt-1">Cairo Bold</div>
+            <div class="text-sm text-[var(--muted-foreground)]" dir="ltr">Montserrat Bold</div>
+            <p class="text-xs text-[var(--muted-foreground)] m-0">أرقام متناسقة للأسعار، نسب الخصم، ورقم التواصل والواتساب.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+        <h3 class="text-sm font-bold">العبارات الترويجية المقترحة (Taglines)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+          <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] font-medium">«كل أناقتك.. في مكان واحد»</div>
+          <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] font-medium">«تفاصيلك تكمل مع هاي ماكس»</div>
+          <div class="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--background)] font-medium">«ستايل يليق بك في كل يوم»</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] opacity-0 pointer-events-none transition-opacity duration-200 shadow-lg">تم النسخ</div>
+  </div>
+
+  <script>
+    const palette = [
+      { name: 'إسبريسو داكن', en: 'Espresso Noir', hex: '#2A1F1D', rgb: '42, 31, 29', cmyk: '60 / 68 / 67 / 74', use: 'الشعار الرئيسي، علب الأحذية، الواجهة', text: '#FAF6F2' },
+      { name: 'وردي بلاشر', en: 'Rose Blush', hex: '#E8B4BC', rgb: '232, 180, 188', cmyk: '6 / 33 / 18 / 0', use: 'الأكياس، بروفايل واتساب، قسم التجميل', text: '#2A1F1D' },
+      { name: 'عاجي دافئ', en: 'Warm Ivory', hex: '#FAF6F2', rgb: '250, 246, 242', cmyk: '1 / 2 / 4 / 0', use: 'خلفيات المنشورات والكتالوج وورق التغليف', text: '#2A1F1D' },
+      { name: 'ذهبي شامبين', en: 'Champagne Gold', hex: '#C89D5C', rgb: '200, 157, 92', cmyk: '20 / 35 / 72 / 5', use: 'الختم الذهبي Foil، الإطارات، الحروف المضيئة', text: '#2A1F1D' },
+      { name: 'توتي عميق', en: 'Berry Velvet', hex: '#6E2C3E', rgb: '110, 44, 62', cmyk: '35 / 85 / 45 / 35', use: 'شارات العروض وأزرار الطلب', text: '#FAF6F2' },
+      { name: 'موكا دافئ', en: 'Soft Taupe', hex: '#8C7B75', rgb: '140, 123, 117', cmyk: '42 / 47 / 47 / 12', use: 'النصوص الفرعية والأسعار السابقة', text: '#FAF6F2' }
+    ];
+
+    const grid = document.getElementById('colorGrid');
+    palette.forEach(c => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'swatch-btn text-right rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--background)] transition-transform';
+      card.onclick = () => copyRaw(c.hex);
+      card.innerHTML = `
+        <div class="h-24 p-3 flex items-end justify-between" style="background:${c.hex};color:${c.text};">
+          <span class="font-mono text-sm font-bold" dir="ltr">${c.hex}</span>
+          <span class="text-xs px-2 py-0.5 rounded-full" style="background:rgba(255,255,255,0.18);">نسخ</span>
+        </div>
+        <div class="p-3.5 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-sm">${c.name}</span>
+            <span class="text-xs text-[var(--muted-foreground)]" dir="ltr">${c.en}</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] font-mono" dir="ltr">RGB ${c.rgb} • CMYK ${c.cmyk}</div>
+          <p class="text-xs text-[var(--muted-foreground)] m-0 pt-0.5">${c.use}</p>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    function switchTab(id) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + id).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === id;
+        b.classList.toggle('border-[var(--primary)]', active);
+        b.classList.toggle('text-[var(--foreground)]', active);
+        b.classList.toggle('border-transparent', !active);
+        b.classList.toggle('text-[var(--muted-foreground)]', !active);
+      });
+    }
+
+    const themes = {
+      dark:  { bg:'#2A1F1D', hm:'#C89D5C', v:'#FAF6F2', spark:'#E8B4BC', ar:'#FAF6F2', en:'#C89D5C', sub:'#E8B4BC' },
+      light: { bg:'#FAF6F2', hm:'#2A1F1D', v:'#2A1F1D', spark:'#C89D5C', ar:'#2A1F1D', en:'#6E2C3E', sub:'#8C7B75' },
+      blush: { bg:'#E8B4BC', hm:'#2A1F1D', v:'#FAF6F2', spark:'#C89D5C', ar:'#2A1F1D', en:'#6E2C3E', sub:'#2A1F1D' },
+      berry: { bg:'#6E2C3E', hm:'#C89D5C', v:'#FAF6F2', spark:'#E8B4BC', ar:'#FAF6F2', en:'#E8B4BC', sub:'#FAF6F2' }
+    };
+
+    function setLogoTheme(key) {
+      const t = themes[key];
+      document.getElementById('logoStage').style.background = t.bg;
+      document.getElementById('lg-arch').setAttribute('stroke', t.hm);
+      document.getElementById('lg-hm').setAttribute('stroke', t.hm);
+      document.getElementById('lg-bar').setAttribute('stroke', t.hm);
+      document.getElementById('lg-serif').setAttribute('stroke', t.hm);
+      document.getElementById('lg-v').setAttribute('stroke', t.v);
+      document.getElementById('lg-spark').setAttribute('fill', t.spark);
+      document.getElementById('lg-ar').setAttribute('fill', t.ar);
+      document.getElementById('lg-en').style.color = t.en;
+      document.getElementById('lg-sub').style.color = t.sub;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      setTimeout(() => el.classList.add('opacity-0'), 1400);
+    }
+
+    function copyRaw(txt) {
+      navigator.clipboard?.writeText(txt).then(() => showToast('تم نسخ ' + txt)).catch(() => showToast(txt));
+    }
+
+    function copyText(id, btn) {
+      const txt = document.getElementById(id).textContent.trim();
+      navigator.clipboard?.writeText(txt).then(() => {
+        showToast('تم نسخ النص بنجاح');
+        if (btn) { const old = btn.textContent; btn.textContent = 'تم النسخ ✓'; setTimeout(() => btn.textContent = old, 1200); }
+      });
+    }
+  </script>
+</body>
+</html>

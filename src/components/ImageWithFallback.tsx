@@ -25,7 +25,7 @@ export function ImageWithFallback({
   if (!safeSrc || failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#F3EAE2] to-[#E6D6CE] text-[#6C5357] p-4 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#F3E5D8] to-[#E4D8CF] text-[#5E4F4A] p-4 text-center ${className}`}
         role="img"
         aria-label={alt}
       >

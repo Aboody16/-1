@@ -1,11 +1,11 @@
 import { ChevronDown, Menu, ShoppingBag, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../lib/StoreContext';
-import { ZawayaLogo } from './ZawayaLogo';
+import { HighMaxLogo } from './HighMaxLogo';
 
 const PRIMARY_LINKS = [
   { label: 'المتجر', to: '/products' },
-  { label: 'المشاريع B2B', to: '/b2b' },
+  { label: 'طلبات الجملة', to: '/b2b' },
   { label: 'تتبع الطلب', to: '/track' },
 ];
 
@@ -51,20 +51,20 @@ export function Header() {
   return (
     <>
       {!bannerDismissed && settings.announcement && (
-        <div className="no-print bg-[#331218] text-[#FBF5EE] text-xs h-9 px-4 flex items-center justify-center relative border-b border-[#6A2433]/40">
+        <div className="no-print bg-[#2A1F1D] text-[#FAF6F2] text-xs h-9 px-4 flex items-center justify-center relative border-b border-[#6E2C3E]/40">
           <p className="truncate px-8 text-center">{settings.announcement}</p>
           <button
             type="button"
             onClick={() => setBannerDismissed(true)}
             aria-label="إغلاق شريط العروض"
-            className="absolute start-3 p-1 text-[#D9A79A] hover:text-[#FBF5EE] transition-colors cursor-pointer"
+            className="absolute start-3 p-1 text-[#E8B4BC] hover:text-[#FAF6F2] transition-colors cursor-pointer"
           >
             <X className="size-3.5" aria-hidden />
           </button>
         </div>
       )}
 
-      <header className="no-print sticky top-0 z-40 h-16 bg-[#FBF5EE]/95 backdrop-blur-sm border-b border-[#E6D6CE]">
+      <header className="no-print sticky top-0 z-40 h-16 bg-[#FAF6F2]/95 backdrop-blur-sm border-b border-[#E4D8CF]">
         <div className="mx-auto max-w-7xl h-full px-4 sm:px-6 flex items-center justify-between gap-4 lg:gap-8">
           <a
             href="#/"
@@ -72,17 +72,16 @@ export function Header() {
               e.preventDefault();
               go('/');
             }}
-            aria-label="زوايا للأثاث — الرئيسية"
+            aria-label="هاي ماكس — الرئيسية"
             className="whitespace-nowrap shrink-0 hover:opacity-90 transition-opacity"
           >
-            <ZawayaLogo variant="dark" size="md" />
+            <HighMaxLogo variant="dark" size="md" badge />
           </a>
 
           <nav
             aria-label="التنقل الرئيسي"
-            className="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-semibold text-[#6C5357]"
+            className="hidden md:flex items-center gap-4 lg:gap-5 text-[13px] lg:text-sm font-semibold text-[#5E4F4A]"
           >
-            {/* Categories Mega Dropdown */}
             <div ref={megaRef} className="relative">
               <button
                 type="button"
@@ -90,8 +89,8 @@ export function Header() {
                 onClick={() => setMegaOpen((v) => !v)}
                 className={`inline-flex items-center gap-1 py-1 whitespace-nowrap shrink-0 transition-colors border-b-2 cursor-pointer ${
                   megaOpen || route.path.startsWith('/category/')
-                    ? 'text-[#6A2433] border-[#E3A23F]'
-                    : 'border-transparent hover:text-[#6A2433] hover:border-[#D9A79A]'
+                    ? 'text-[#2A1F1D] border-[#6E2C3E]'
+                    : 'border-transparent hover:text-[#2A1F1D] hover:border-[#C89D5C]'
                 }`}
               >
                 <span>الأقسام</span>
@@ -102,8 +101,8 @@ export function Header() {
               </button>
 
               {megaOpen && (
-                <div className="absolute top-full start-0 mt-3 w-[760px] max-w-[90vw] bg-[#FFFFFF] border border-[#E6D6CE] border-t-4 border-t-[#6A2433] shadow-xl p-6 z-50">
-                  <div className="grid grid-cols-3 gap-x-6 gap-y-5">
+                <div className="absolute top-full start-0 mt-3 w-[820px] max-w-[92vw] bg-[#FFFFFF] border border-[#E4D8CF] border-t-4 border-t-[#6E2C3E] shadow-xl p-6 z-50">
+                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-x-4 gap-y-5">
                     {categories.map((cat) => (
                       <div key={cat.id} className="space-y-2">
                         <a
@@ -112,7 +111,7 @@ export function Header() {
                             e.preventDefault();
                             go(`/category/${cat.slug}`);
                           }}
-                          className="block text-sm font-extrabold text-[#331218] hover:text-[#6A2433] border-b border-[#F3EAE2] pb-1.5"
+                          className="block text-sm font-extrabold text-[#2A1F1D] hover:text-[#6E2C3E] border-b border-[#F3E5D8] pb-1.5"
                         >
                           {cat.name}
                         </a>
@@ -125,7 +124,7 @@ export function Header() {
                                   e.preventDefault();
                                   go(`/category/${cat.slug}?sub=${encodeURIComponent(sub)}`);
                                 }}
-                                className="block text-xs text-[#6C5357] hover:text-[#6A2433] transition-colors py-0.5"
+                                className="block text-xs text-[#5E4F4A] hover:text-[#6E2C3E] transition-colors py-0.5"
                               >
                                 {sub}
                               </a>
@@ -135,15 +134,15 @@ export function Header() {
                       </div>
                     ))}
                   </div>
-                  <div className="mt-5 pt-3 border-t border-[#F3EAE2] flex items-center justify-between text-xs">
-                    <span className="text-[#6C5357]">توريد بالجملة والقطاعي لجميع مناطق المملكة</span>
+                  <div className="mt-5 pt-3 border-t border-[#F3E5D8] flex items-center justify-between text-xs">
+                    <span className="text-[#5E4F4A]">تشكيلة متكاملة من الأزياء والجمال — للطلب: {settings.phone}</span>
                     <a
                       href="#/products"
                       onClick={(e) => {
                         e.preventDefault();
                         go('/products');
                       }}
-                      className="font-bold text-[#6A2433] hover:underline"
+                      className="font-bold text-[#6E2C3E] hover:underline"
                     >
                       عرض جميع المنتجات ←
                     </a>
@@ -152,16 +151,8 @@ export function Header() {
               )}
             </div>
 
-            {categories.slice(0, 3).map((cat) => {
+            {categories.map((cat) => {
               const active = route.path === `/category/${cat.slug}`;
-              const shortLabel =
-                cat.id === 'office'
-                  ? 'المكتبي'
-                  : cat.id === 'hospitality'
-                    ? 'الكافيهات والمطاعم'
-                    : cat.id === 'bars'
-                      ? 'البارات'
-                      : cat.name;
               return (
                 <a
                   key={cat.id}
@@ -172,11 +163,11 @@ export function Header() {
                   }}
                   className={`hidden xl:inline-block whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
                     active
-                      ? 'text-[#6A2433] border-[#E3A23F]'
-                      : 'border-transparent hover:text-[#6A2433] hover:border-[#D9A79A]'
+                      ? 'text-[#2A1F1D] border-[#6E2C3E]'
+                      : 'border-transparent hover:text-[#2A1F1D] hover:border-[#C89D5C]'
                   }`}
                 >
-                  {shortLabel}
+                  {cat.name}
                 </a>
               );
             })}
@@ -194,8 +185,8 @@ export function Header() {
                   }}
                   className={`whitespace-nowrap shrink-0 py-1 transition-colors border-b-2 ${
                     active
-                      ? 'text-[#6A2433] border-[#E3A23F]'
-                      : 'border-transparent hover:text-[#6A2433] hover:border-[#D9A79A]'
+                      ? 'text-[#2A1F1D] border-[#6E2C3E]'
+                      : 'border-transparent hover:text-[#2A1F1D] hover:border-[#C89D5C]'
                   }`}
                 >
                   {link.label}
@@ -209,9 +200,9 @@ export function Header() {
               type="button"
               onClick={() => setCartOpen(true)}
               aria-label={`فتح سلة المشتريات (${cartCount} منتج)`}
-              className="h-10 px-4 bg-[#6A2433] text-[#FBF5EE] text-xs sm:text-sm font-semibold flex items-center gap-2 hover:bg-[#331218] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-10 px-4 bg-[#2A1F1D] text-[#FAF6F2] text-xs sm:text-sm font-semibold flex items-center gap-2 hover:bg-[#6E2C3E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <ShoppingBag className="size-4 text-[#E3A23F]" strokeWidth={1.85} aria-hidden />
+              <ShoppingBag className="size-4 text-[#C89D5C]" strokeWidth={1.85} aria-hidden />
               <span>السلة</span>
               <span className="tabular-nums opacity-95">({cartCount})</span>
             </button>
@@ -221,7 +212,7 @@ export function Header() {
               onClick={() => setMobileOpen((v) => !v)}
               aria-label={mobileOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
               aria-expanded={mobileOpen}
-              className="md:hidden h-10 w-10 flex items-center justify-center border border-[#E6D6CE] text-[#331218]"
+              className="md:hidden h-10 w-10 flex items-center justify-center border border-[#E4D8CF] text-[#2A1F1D]"
             >
               {mobileOpen ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
             </button>
@@ -231,14 +222,14 @@ export function Header() {
         {mobileOpen && (
           <nav
             aria-label="قائمة الجوال"
-            className="md:hidden bg-[#FFFFFF] border-b border-[#E6D6CE] px-4 py-3 space-y-1 shadow-md max-h-[80vh] overflow-y-auto"
+            className="md:hidden bg-[#FFFFFF] border-b border-[#E4D8CF] px-4 py-3 space-y-1 shadow-md max-h-[80vh] overflow-y-auto"
           >
-            <div className="pb-2 mb-2 border-b border-[#E6D6CE]">
-              <p className="text-[11px] font-bold text-[#6A2433] px-2 mb-1">الأقسام الرئيسية</p>
+            <div className="pb-2 mb-2 border-b border-[#E4D8CF]">
+              <p className="text-[11px] font-bold text-[#6E2C3E] px-2 mb-1">الأقسام الرئيسية</p>
               {categories.map((cat) => {
                 const expanded = mobileExpandedCat === cat.id;
                 return (
-                  <div key={cat.id} className="border-b border-[#F3EAE2] last:border-b-0">
+                  <div key={cat.id} className="border-b border-[#F3E5D8] last:border-b-0">
                     <div className="flex items-center justify-between">
                       <a
                         href={`#/category/${cat.slug}`}
@@ -246,7 +237,7 @@ export function Header() {
                           e.preventDefault();
                           go(`/category/${cat.slug}`);
                         }}
-                        className="flex-1 py-2.5 px-2 text-sm font-semibold text-[#331218]"
+                        className="flex-1 py-2.5 px-2 text-sm font-semibold text-[#2A1F1D]"
                       >
                         {cat.name}
                       </a>
@@ -255,7 +246,7 @@ export function Header() {
                         aria-label={`عرض فروع ${cat.name}`}
                         aria-expanded={expanded}
                         onClick={() => setMobileExpandedCat(expanded ? null : cat.id)}
-                        className="p-2 text-[#6C5357]"
+                        className="p-2 text-[#5E4F4A]"
                       >
                         <ChevronDown
                           className={`size-4 transition-transform ${expanded ? 'rotate-180' : ''}`}
@@ -273,7 +264,7 @@ export function Header() {
                               e.preventDefault();
                               go(`/category/${cat.slug}?sub=${encodeURIComponent(sub)}`);
                             }}
-                            className="px-2.5 py-1 bg-[#FBF5EE] border border-[#E6D6CE] text-xs text-[#331218]"
+                            className="px-2.5 py-1 bg-[#FAF6F2] border border-[#E4D8CF] text-xs text-[#2A1F1D]"
                           >
                             {sub}
                           </a>
@@ -293,7 +284,7 @@ export function Header() {
                   e.preventDefault();
                   go(link.to);
                 }}
-                className="block py-2.5 px-2 text-sm font-semibold text-[#331218] border-b border-[#F3EAE2] last:border-b-0"
+                className="block py-2.5 px-2 text-sm font-semibold text-[#2A1F1D] border-b border-[#F3E5D8] last:border-b-0"
               >
                 {link.label}
               </a>
@@ -304,7 +295,7 @@ export function Header() {
                 e.preventDefault();
                 go('/admin');
               }}
-              className="block py-2.5 px-2 text-xs text-[#6C5357]"
+              className="block py-2.5 px-2 text-xs text-[#5E4F4A]"
             >
               لوحة تحكم الإدارة
             </a>

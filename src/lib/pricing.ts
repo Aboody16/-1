@@ -140,7 +140,7 @@ export function filterProducts(
   }
 }
 
-export function generateReferenceCode(prefix: 'ZWY' | 'QTE'): string {
+export function generateReferenceCode(prefix: 'ZWY' | 'HMX' | 'QTE'): string {
   const stamp = Date.now().toString().slice(-4);
   const rand = Math.floor(1000 + Math.random() * 9000);
   return `${prefix}-${stamp}${rand}`;
@@ -163,15 +163,23 @@ export function sanitizeUrl(url: string | undefined | null): string {
 
 export function buildWhatsAppLink(phone: string, message: string): string {
   const digits = phone.replace(/[^\d]/g, '');
-  const safePhone = digits.startsWith('966') ? digits : digits.startsWith('05') ? `966${digits.slice(1)}` : digits;
+  const safePhone =
+    digits.startsWith('967') || digits.startsWith('966')
+      ? digits
+      : digits.length === 9 && digits.startsWith('7')
+        ? `967${digits}`
+        : digits.startsWith('05')
+          ? `966${digits.slice(1)}`
+          : digits;
   return `https://wa.me/${safePhone}?text=${encodeURIComponent(message)}`;
 }
 
 export function isValidSaudiPhone(phone: string): boolean {
   const digits = phone.replace(/[^\d]/g, '');
   return (
+    (digits.length === 9 && digits.startsWith('7')) ||
+    (digits.length === 12 && (digits.startsWith('967') || digits.startsWith('9665'))) ||
     (digits.length === 10 && digits.startsWith('05')) ||
-    (digits.length === 12 && digits.startsWith('9665')) ||
     (digits.length >= 9 && digits.length <= 13)
   );
 }

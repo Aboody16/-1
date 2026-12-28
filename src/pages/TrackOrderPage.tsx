@@ -71,18 +71,18 @@ export function TrackOrderPage() {
     <main className="mx-auto max-w-4xl px-4 sm:px-6 pt-12 pb-16 space-y-14">
       <section className="space-y-6">
         <div>
-          <h1 className="text-3xl font-bold text-[#331218]">تتبع حالة الطلب</h1>
-          <p className="text-sm text-[#6C5357] mt-1.5">
-            أدخل رقم الطلب ورقم الجوال المسجل للاطلاع على حالة التجهيز والشحن والتركيب.
+          <h1 className="text-3xl font-bold text-[#2A1F1D]">تتبع حالة الطلب</h1>
+          <p className="text-sm text-[#5E4F4A] mt-1.5">
+            أدخل رقم الطلب ورقم الجوال المسجل للاطلاع على حالة التجهيز والشحن والتسليم.
           </p>
         </div>
 
         <form
           onSubmit={handleTrack}
-          className="bg-[#FFFFFF] border border-[#E6D6CE] p-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-end"
+          className="bg-[#FFFFFF] border border-[#E4D8CF] p-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-end"
         >
           <div className="sm:col-span-5">
-            <label htmlFor="trk-num" className="block text-xs font-semibold text-[#331218] mb-1.5">
+            <label htmlFor="trk-num" className="block text-xs font-semibold text-[#2A1F1D] mb-1.5">
               رقم الطلب
             </label>
             <input
@@ -91,12 +91,12 @@ export function TrackOrderPage() {
               dir="ltr"
               value={orderNumber}
               onChange={(e) => setOrderNumber(e.target.value)}
-              placeholder="ZWY-12345678"
-              className="w-full h-11 px-3 bg-[#FBF5EE] border border-[#E6D6CE] text-sm text-right uppercase"
+              placeholder="HMX-12345678"
+              className="w-full h-11 px-3 bg-[#FAF6F2] border border-[#E4D8CF] text-sm text-right uppercase"
             />
           </div>
           <div className="sm:col-span-4">
-            <label htmlFor="trk-phone" className="block text-xs font-semibold text-[#331218] mb-1.5">
+            <label htmlFor="trk-phone" className="block text-xs font-semibold text-[#2A1F1D] mb-1.5">
               رقم الجوال
             </label>
             <input
@@ -106,14 +106,14 @@ export function TrackOrderPage() {
               type="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              placeholder="05XXXXXXXX"
-              className="w-full h-11 px-3 bg-[#FBF5EE] border border-[#E6D6CE] text-sm text-right"
+              placeholder="774170877"
+              className="w-full h-11 px-3 bg-[#FAF6F2] border border-[#E4D8CF] text-sm text-right"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="sm:col-span-3 h-11 bg-[#331218] text-white text-sm font-medium flex items-center justify-center gap-2 hover:bg-[#6A2433] transition-colors cursor-pointer disabled:opacity-50"
+            className="sm:col-span-3 h-11 bg-[#2A1F1D] text-white text-sm font-medium flex items-center justify-center gap-2 hover:bg-[#6E2C3E] transition-colors cursor-pointer disabled:opacity-50"
           >
             <Search className="size-4" aria-hidden />
             <span>{loading ? 'جاري البحث...' : 'بحث'}</span>
@@ -127,17 +127,17 @@ export function TrackOrderPage() {
         )}
 
         {result && (
-          <div className="bg-[#FFFFFF] border border-[#E6D6CE] p-6 sm:p-8 space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#F3EAE2] pb-4">
+          <div className="bg-[#FFFFFF] border border-[#E4D8CF] p-6 sm:p-8 space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#F3E5D8] pb-4">
               <div>
-                <p className="text-xs text-[#6C5357]">رقم الطلب</p>
-                <p className="text-lg font-bold text-[#331218] tabular-nums" dir="ltr">
+                <p className="text-xs text-[#5E4F4A]">رقم الطلب</p>
+                <p className="text-lg font-bold text-[#2A1F1D] tabular-nums" dir="ltr">
                   {result.orderNumber}
                 </p>
               </div>
               <div className="text-left">
-                <p className="text-xs text-[#6C5357]">الحالة الحالية</p>
-                <p className="text-base font-bold text-[#6A2433]">
+                <p className="text-xs text-[#5E4F4A]">الحالة الحالية</p>
+                <p className="text-base font-bold text-[#6E2C3E]">
                   {ORDER_STATUS_LABELS[result.status]}
                 </p>
               </div>
@@ -152,13 +152,13 @@ export function TrackOrderPage() {
                       key={stage}
                       className={`p-3 border text-center text-xs space-y-1.5 ${
                         done
-                          ? 'border-[#6A2433] bg-[#FBF5EE] text-[#331218] font-semibold'
-                          : 'border-[#E6D6CE] text-[#8A7074]'
+                          ? 'border-[#6E2C3E] bg-[#FAF6F2] text-[#2A1F1D] font-semibold'
+                          : 'border-[#E4D8CF] text-[#8C7B75]'
                       }`}
                     >
                       <span
                         className={`size-6 mx-auto flex items-center justify-center border ${
-                          done ? 'bg-[#6A2433] border-[#6A2433] text-white' : 'border-[#E6D6CE]'
+                          done ? 'bg-[#6E2C3E] border-[#6E2C3E] text-white' : 'border-[#E4D8CF]'
                         }`}
                       >
                         {done ? <Check className="size-3.5" aria-hidden /> : idx + 1}
@@ -172,22 +172,22 @@ export function TrackOrderPage() {
 
             <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm pt-2">
               <div>
-                <dt className="text-xs text-[#6C5357]">المدينة</dt>
-                <dd className="font-semibold text-[#331218]">{result.city}</dd>
+                <dt className="text-xs text-[#5E4F4A]">المدينة</dt>
+                <dd className="font-semibold text-[#2A1F1D]">{result.city}</dd>
               </div>
               <div>
-                <dt className="text-xs text-[#6C5357]">عدد القطع</dt>
-                <dd className="font-semibold text-[#331218] tabular-nums">{result.itemCount}</dd>
+                <dt className="text-xs text-[#5E4F4A]">عدد القطع</dt>
+                <dd className="font-semibold text-[#2A1F1D] tabular-nums">{result.itemCount}</dd>
               </div>
               <div>
-                <dt className="text-xs text-[#6C5357]">الإجمالي شامل الضريبة</dt>
-                <dd className="font-semibold text-[#331218] tabular-nums">
+                <dt className="text-xs text-[#5E4F4A]">الإجمالي شامل الضريبة</dt>
+                <dd className="font-semibold text-[#2A1F1D] tabular-nums">
                   {formatSAR(result.total)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#6C5357]">التسليم المتوقع</dt>
-                <dd className="font-semibold text-[#331218]">
+                <dt className="text-xs text-[#5E4F4A]">التسليم المتوقع</dt>
+                <dd className="font-semibold text-[#2A1F1D]">
                   {result.estimatedDelivery || 'قيد الجدولة'}
                 </dd>
               </div>
@@ -197,17 +197,17 @@ export function TrackOrderPage() {
       </section>
 
       {/* Review Submission */}
-      <section className="bg-[#FFFFFF] border border-[#E6D6CE] p-6 sm:p-8 space-y-5">
+      <section className="bg-[#FFFFFF] border border-[#E4D8CF] p-6 sm:p-8 space-y-5">
         <div>
-          <h2 className="text-xl font-bold text-[#331218]">شاركنا تجربتك مع زوايا</h2>
-          <p className="text-xs text-[#6C5357] mt-1">
+          <h2 className="text-xl font-bold text-[#2A1F1D]">شاركنا تجربتك مع هاي ماكس</h2>
+          <p className="text-xs text-[#5E4F4A] mt-1">
             تُنشر آراء العملاء بعد التحقق والمراجعة من الإدارة.
           </p>
         </div>
 
         {revSent ? (
-          <p className="p-4 bg-[#F3EAE2] text-sm text-[#331218]">
-            تم استلام تقييمك بنجاح، شكراً لثقتك بمتجر زوايا.
+          <p className="p-4 bg-[#F3E5D8] text-sm text-[#2A1F1D]">
+            تم استلام تقييمك بنجاح، شكراً لثقتك بمتجر هاي ماكس.
           </p>
         ) : (
           <form onSubmit={handleReviewSubmit} className="space-y-4">
@@ -222,7 +222,7 @@ export function TrackOrderPage() {
                 >
                   <Star
                     className={`size-5 ${
-                      n <= revRating ? 'text-[#6A2433] fill-current' : 'text-[#D9A79A]'
+                      n <= revRating ? 'text-[#6E2C3E] fill-current' : 'text-[#C89D5C]'
                     }`}
                   />
                 </button>
@@ -235,21 +235,21 @@ export function TrackOrderPage() {
                 onChange={(e) => setRevName(e.target.value)}
                 placeholder="الاسم *"
                 aria-label="الاسم"
-                className="h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE] text-sm"
+                className="h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF] text-sm"
               />
               <input
                 value={revRole}
                 onChange={(e) => setRevRole(e.target.value)}
                 placeholder="الصفة / الشركة (اختياري)"
                 aria-label="الصفة أو الشركة"
-                className="h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE] text-sm"
+                className="h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF] text-sm"
               />
               <input
                 value={revCity}
                 onChange={(e) => setRevCity(e.target.value)}
                 placeholder="المدينة"
                 aria-label="المدينة"
-                className="h-10 px-3 bg-[#FBF5EE] border border-[#E6D6CE] text-sm"
+                className="h-10 px-3 bg-[#FAF6F2] border border-[#E4D8CF] text-sm"
               />
             </div>
             <textarea
@@ -257,13 +257,13 @@ export function TrackOrderPage() {
               rows={3}
               value={revComment}
               onChange={(e) => setRevComment(e.target.value)}
-              placeholder="اكتب رأيك في جودة الأثاث والتوصيل والتركيب..."
+              placeholder="اكتب رأيك في جودة المنتجات والأناقة وسرعة التوصيل..."
               aria-label="نص التقييم"
-              className="w-full p-3 bg-[#FBF5EE] border border-[#E6D6CE] text-sm"
+              className="w-full p-3 bg-[#FAF6F2] border border-[#E4D8CF] text-sm"
             />
             <button
               type="submit"
-              className="h-10 px-6 bg-[#331218] text-white text-sm font-medium hover:bg-[#6A2433] cursor-pointer"
+              className="h-10 px-6 bg-[#2A1F1D] text-white text-sm font-medium hover:bg-[#6E2C3E] cursor-pointer"
             >
               إرسال التقييم
             </button>
